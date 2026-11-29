@@ -65,7 +65,7 @@ In the Source engine, when a surface is steeper than 45.57° it isn't considered
 
 <div className="surf" id="fig7"></div>
 
-So when you're surfing on a ramp, you're technically in the air the whole time. Physics-wise, you are perpetually falling. Gravity pulls you down at 800 u/s every single second. The ramp removes the part of that pull that goes into it and the rest of this downwards velocity then points along the ramp, down and forwards: ramps turn falling into speed. So in a way, surfing is gravity + strafing.
+So when you're surfing on a ramp, you're technically in the air the whole time. Physics-wise, you are perpetually falling. Gravity (`sv_gravity`, 800 across Counter-Strike) pulls you down at 800 u/s every single second. The ramp removes the part of that pull that goes into it and the rest of this downwards velocity then points along the ramp, down and forwards: ramps turn falling into speed. So in a way, surfing is gravity + strafing.
 
 When you land or touch a surface, some of your velocity is removed by `ClipVelocity()` (the part of your velocity that "goes into" the ramp). But the rest of your velocity remains. A glancing hit keeps almost everything.
 
