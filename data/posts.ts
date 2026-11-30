@@ -1,8 +1,8 @@
 // Starred posts (not in any specific order)
 export const postStars = [
+  "the-math-behind-counter-strike-surfing",
   "introducing-the-worlds-strongest-sokoban-solver",
   "decompiling-fast-food-tycoon-2-drawing-the-world",
-  "what-makes-llm-tokenization-slow",
   "building-a-runtime-with-quickjs",
   "building-a-shell",
   "solving-nyt-pips-puzzle",

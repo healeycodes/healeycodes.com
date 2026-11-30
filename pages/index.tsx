@@ -53,14 +53,14 @@ export default function Home({ allPostsData, description, words }) {
             News <a href="https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=healeycodes.com%20-queuedle&sort=byPopularity&type=story">25 times</a>.
           </p>
           <p>
-            I've worked at Vercel since 2021, mostly on the distributed build pipeline that runs untrusted customer code, as well as on the underlying platform that powers all of Vercel's compute products.
+            I've worked at Vercel since 2021, mostly on the distributed build pipeline that runs untrusted customer code, as well as the underlying platform that powers Vercel's compute products.
           </p>
           {/* Maybe link to latest? */}
           {/* <p>
             My latest article is <Link href={`/${allPostsData[0].id}`}>{allPostsData[0].title}</Link>.
           </p> */}
           <p>
-            I enjoy understanding how things work and making them faster. Like how SIMD can make some programs <Link href="/counting-words-at-simd-speed">orders of magnitude quicker</Link>, or <Link href="/what-makes-llm-tokenization-slow">what makes LLM tokenization slow</Link>.
+            I enjoy understanding how things work and how that understanding can be communicated. Like <Link href="/the-math-behind-counter-strike-surfing">the math behind Counter-Strike surfing</Link>, or how SIMD can make some programs <Link href="/counting-words-at-simd-speed">orders of magnitude quicker</Link>, or <Link href="/what-makes-llm-tokenization-slow">what makes LLM tokenization slow</Link>.
           </p>
           <p>My <Link href="/introducing-the-worlds-strongest-sokoban-solver">state-of-the-art Sokoban solver</Link> has been independently verified as the strongest Sokoban solver in the world, leading both the Open Test Suite and Large Test Suite.</p>
           <p>
