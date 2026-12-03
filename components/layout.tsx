@@ -5,7 +5,7 @@ import Head from "next/head";
 import Nav from "./nav";
 import codeTheme from "./codeTheme";
 
-export default function Layout({ children, title, description }) {
+export default function Layout({ children, title, description, image = null }) {
   return (
     <div className="container">
       <Head>
@@ -26,8 +26,10 @@ export default function Layout({ children, title, description }) {
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:type" content="website" />
+        {image ? <meta property="og:image" content={`${siteConfig.SITE_URL}${image}`} /> : null}
 
-        <meta property="twitter:card" content="summary" />
+        <meta property="twitter:card" content={image ? "summary_large_image" : "summary"} />
+        {image ? <meta property="twitter:image" content={`${siteConfig.SITE_URL}${image}`} /> : null}
         <meta
           property="twitter:site"
           content={`@${siteConfig.AUTHOR_TWITTER}`}
@@ -83,6 +85,37 @@ export default function Layout({ children, title, description }) {
           margin-bottom: 20px;
           line-height: 25px;
           color: var(--text);
+        }
+
+        summary {
+          cursor: pointer;
+        }
+
+        details.inline-code {
+          margin-top: 20px;
+          margin-bottom: 20px;
+        }
+
+        details.inline-code > summary {
+          list-style: none;
+          line-height: 25px;
+          color: var(--text);
+        }
+
+        details.inline-code > summary::-webkit-details-marker {
+          display: none;
+        }
+
+        .see-code {
+          white-space: nowrap;
+        }
+
+        .see-code::after {
+          content: " ▸";
+        }
+
+        details.inline-code[open] .see-code::after {
+          content: " ▾";
         }
 
         pre,

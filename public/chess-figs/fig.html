@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="format-detection" content="telephone=no">
+<title>Figure</title><meta name="robots" content="noindex">
+<style>
+:root {
+  --ink: #1d1d27; --muted: #73738b; --faint: #b6b6c2; --grid: #e6e6ec; --panel: #f7f7f9; --line: #ececf1;
+  --link: #1772ea;
+  --dark: #41414d;   
+  --moves: #4f7fbf;  
+  --clock: #e2703a;  
+  --both: #5a9e6f;   
+  --bad: #cf5c55;    
+  --hik: #8a78b8;    
+  --mag: #2f9aa0;    
+  --base: #b6b6c2;   
+  --sqL: #f0d9b5; --sqD: #b58863;   
+}
+html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); font: 16px/1.6 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.01em; }
+.container { max-width: 725px; margin: 0 auto; padding: 32px 14px 96px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 0 0 6px; }
+h2 { font-size: 21px; margin: 48px 0 8px; }
+h3 { font-size: 16px; margin: 28px 0 6px; }
+a { color: var(--link); }
+code, .mono { font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace; font-size: 0.88em; }
+.hl-c { color: var(--muted); font-style: italic; } .hl-n { color: #b5562a; } .hl-k { color: #8a4fb0; font-weight: 500; }
+.hl-f { color: #2f6aa8; } .hl-v { color: var(--ink); } .hl-o { color: #c0533f; } .hl-p { color: #8a8aa0; } .hl-s { color: #4d8a4f; }
+pre { font: 12.5px/1.5 "IBM Plex Mono", ui-monospace, Menlo, monospace; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; overflow-x: auto; }
+.nav { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 18px; }
+.nav a { color: var(--muted); }
+.nav a.on { color: var(--ink); font-weight: 600; text-decoration: none; }
+.note { font-size: 13.5px; line-height: 1.5; color: #3b3b4a; border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 10px 0 18px; }
+.note b { color: var(--ink); }
+.note .src { color: var(--muted); }
+.tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; border-radius: 4px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; white-space: nowrap; }
+.tag.time, .tag.verified { background: #e7f1ea; color: #2f6b42; }      
+.tag.random { background: #fbeee6; color: #9a4a1f; }                    
+.tag.unverified { background: #fbeee6; color: #9a4a1f; }
+.tag.caveat { background: #fdf3d8; color: #7d5d0c; }
+.tag.ours { background: #eef0f8; color: #3f4f86; } .tag.rep { background: #f3f0f8; color: #5b4a8a; } .tag.borrowed { background: #f1f1f4; color: #55556a; }
+.tag.withdrawn { background: #fbe9e8; color: #a2362f; } .tag.idea { background: #f3f0f8; color: #5b4a8a; } .tag.null { background: #f1f1f4; color: #55556a; }
+table.t { border-collapse: collapse; font-size: 13px; margin: 10px 0 18px; width: 100%; font-variant-numeric: tabular-nums; }
+table.t th, table.t td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.t th { font-weight: 600; color: var(--muted); font-size: 12px; }
+.scroll-x { overflow-x: auto; }
+.fig { margin: 36px 0; color: var(--ink); font-size: 13px; line-height: 1.4; letter-spacing: 0; }
+.fig svg { display: block; overflow: visible; max-width: 100%; }
+.fig svg text { font-family: inherit; }
+.fig .title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.fig .sub { color: var(--muted); font-weight: 400; }
+.fig .cap { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+.fig .ro { font-size: 12.5px; color: var(--ink); margin-top: 8px; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.fig .num, .num { font-variant-numeric: tabular-nums; }
+.fig canvas { display: block; }
+.fig .lab { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.cm { color: var(--moves); } .cc { color: var(--clock); } .cb { color: var(--both); } .cx { color: var(--bad); } .ch { color: var(--hik); } .cg { color: var(--mag); }
+.pair, .tri { display: flex; flex-wrap: wrap; gap: 24px; }
+.pair > .cell { flex: 1 1 300px; min-width: 0; max-width: 100%; }
+.tri > .cell { flex: 1 1 200px; min-width: 0; }
+.cell > canvas, .cell > svg, .full > canvas, .full > svg { width: 100%; height: auto; }
+.stage { position: relative; width: 100%; border-radius: 6px; overflow: hidden; background: var(--panel); outline: none; }
+.stage > canvas { width: 100%; height: 100%; touch-action: none; }
+.hud { position: absolute; left: 10px; top: 8px; font-size: 12px; color: var(--ink); background: rgba(255,255,255,0.85); border-radius: 4px; padding: 2px 6px; pointer-events: none; font-variant-numeric: tabular-nums; }
+.hud.br { left: auto; top: auto; right: 10px; bottom: 8px; color: var(--muted); }
+.tip { position: fixed; z-index: 20; pointer-events: none; font-size: 12px; line-height: 1.35; background: #fff; border: 1px solid var(--grid); border-radius: 6px; padding: 4px 8px; box-shadow: 0 2px 8px rgba(20,20,40,0.08); max-width: 260px; font-variant-numeric: tabular-nums; }
+.tip[hidden] { display: none; }
+.credits { font-size: 12px; color: var(--muted); margin-top: 64px; border-top: 1px solid var(--line); padding-top: 10px; }
+.headline { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 14px 0 6px; }
+.headline .k { font-size: 30px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.headline .l { font-size: 12.5px; color: var(--muted); max-width: 190px; line-height: 1.35; }
+@media (max-width: 520px) { .container { padding: 20px 12px 72px; } h1 { font-size: 24px; } }
+.fig > .fignum { font-size: 11px; font-weight: 600; color: var(--faint, #999); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .fig > .fignum { float: left; width: 56px; margin-left: -68px; text-align: right; line-height: 18px; } }
+@media (max-width: 899px) { .fig > .fignum { margin-bottom: 2px; } }
+.pair.nowrap { flex-wrap: nowrap; gap: 14px; align-items: flex-start; }
+.pair.nowrap > .cell { flex: 1 1 0; }
+@media (max-width: 520px) { .pair.nowrap { gap: 8px; } }
+.pz { position: relative; display: flex; flex-direction: column; }
+.pz-row { display: flex; min-width: 0; }
+.pz-cell { min-width: 0; position: relative; }
+.pz-cell > svg, .pz-cell > canvas { width: 100%; height: auto; display: block; }
+.fig svg.pz-over { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .ol h2 { margin-top: 44px; }
+  .ol ul { padding-left: 20px; margin: 8px 0 14px; }
+  .ol li { margin: 5px 0; line-height: 1.5; font-size: 15px; }
+  .ol li b.k { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
+  .ol p.final, .ol ul.final li, .ol ol.final li { font-size: 16.5px; line-height: 1.6; }
+  .hl4 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 18px 0 8px; }
+  .hl4 .c { display: flex; flex-direction: column; min-width: 0; }
+  .hl4 .k { font-size: 34px; font-weight: 650; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .hl4 .l { font-size: 13px; color: var(--muted); line-height: 1.35; margin: 4px 0 8px; flex: 1; }
+  .hl4 .bar { position: relative; height: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .hl4 .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--v); }
+  @media (max-width: 460px) { .hl4 { grid-template-columns: 1fr; gap: 12px; } .hl4 .k { font-size: 30px; } }
+  li .src { color: var(--muted); font-size: 0.9em; }   
+  #f-pgn .pgn-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+  #f-pgn .pgn { margin: 0; white-space: pre; overflow: hidden; line-height: 1.6; font-size: 14px; }
+  #f-pgn .pgn .k { color: var(--clock); border-radius: 3px; padding: 0 1px; transition: background 0.2s; }
+  #f-pgn .pgn .k.on { background: #fbe3d4; } #f-pgn .pgn .k.prev { background: #e9e9ef; }
+  #f-pgn .pgn .h { color: var(--muted); } #f-pgn .pgn .mv { color: var(--moves); }
+  #f-pgn .pgn-rows { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; font-size: 14px; }
+  #f-pgn .pgn-rows .hd, #f-pgn .pgn-rows .r { display: grid; grid-template-columns: 1.25fr 1fr 1fr 0.8fr; gap: 6px; padding: 0 12px; align-items: center; white-space: nowrap; }
+  #f-pgn .pgn-rows .hd { color: var(--muted); height: 32px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  #f-pgn .pgn-rows .bd { position: relative; flex: 1; min-height: 200px; overflow: hidden; }
+  #f-pgn .pgn-rows .r { position: absolute; left: 0; right: 0; top: 0; height: 30px; transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s; }
+  #f-pgn .pgn-rows .r.new { background: #fdf3ec; }
+  #f-pgn .pgn-rows .r .th { color: var(--clock); font-weight: 600; text-align: right; }
+  #f-pgn .pgn-rows .hd span:last-child { text-align: right; }
+  @media (max-width: 560px) {
+    #f-pgn .pgn-split { gap: 6px; grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); }
+    #f-pgn .pgn { font-size: 11.5px; padding: 6px 4px; }
+    #f-pgn .pgn-rows { font-size: 11.5px; }
+    #f-pgn .pgn-rows .hd { height: 28px; font-size: 10.5px; }
+    #f-pgn .pgn-rows .hd, #f-pgn .pgn-rows .r { padding: 0 5px; gap: 3px; grid-template-columns: 1.5fr 0.7fr 1.1fr 1fr; }
+    #f-pgn .pgn-rows .lft { display: none; }
+    #f-pgn .pgn-rows .hd span:nth-child(2), #f-pgn .pgn-rows .r span:nth-child(2) { text-align: center; }
+    #f-pgn .pgn-rows .hd span:nth-child(3), #f-pgn .pgn-rows .r span:nth-child(3) { text-align: right; }
+  }
+  #f-gal-slow details.more { margin-top: 14px; }
+  #f-gal-slow details.more > summary { cursor: pointer; width: max-content; font-size: 13.5px; color: var(--muted); padding: 3px 0; }
+  #f-gal-slow details.more > summary:hover { color: var(--ink); }
+  #f-gal-slow details.more[open] > summary { margin-bottom: 12px; }
+  #f-emb .emb-wrap { position: relative; width: 100%; }
+  #f-emb .emb-wrap > canvas { width: 100%; display: block; }
+  #f-emb .emb-wrap > svg.ov { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 12px; }
+  .bgrid.g3x3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px; }
+  .bcard { font-size: 11.5px; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums; min-width: 0; }
+  .bcard svg { display: block; }
+  .bcard .k { font-weight: 600; font-size: 12.5px; margin-top: 4px; }
+  .bcard .m { color: var(--muted); }
+  .bcard .nm { font-size: 12px; margin-top: 4px; font-weight: 500; }
+  .bcard .badge { display: inline-block; font-weight: 600; font-size: 13px; padding: 0 6px; border-radius: 4px; background: #fbeee6; color: #9a4a1f; }
+  @media (max-width: 520px) { .bgrid, .bgrid.g3x3 { gap: 10px 8px; } .bcard { font-size: 10px; } .bcard .k { font-size: 11px; } .bcard .nm { font-size: 10.5px; } }
+  .twocol { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13px; line-height: 1.45; }
+  .twocol > div { flex: 1 1 290px; min-width: 0; }
+  .twocol h4 { font-size: 13px; margin: 2px 0 6px; }
+  .twocol ul { margin: 0; padding-left: 18px; }
+  .twocol li { margin: 0 0 6px; font-size: 13px; }
+  #f-neg .neg-k { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; }
+  #f-neg .neg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 600px) { #f-neg .neg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
+  #f-neg .neg .card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px 10px; overflow: hidden; }
+  #f-neg .neg .card .h { padding-right: 20px; font-size: 13px; font-weight: 600; line-height: 1.3; text-decoration: line-through; text-decoration-color: rgba(207,92,85,0.7); text-decoration-thickness: 1.5px; }
+  #f-neg .neg .card .n { font-size: 18px; font-weight: 600; margin: 5px 0 3px; font-variant-numeric: tabular-nums; color: var(--bad); }
+  #f-neg .neg .card .d { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  #f-neg .neg .card svg.x { position: absolute; right: 7px; top: 8px; width: 14px; height: 14px; }
+  .ol pre.final-code { font-size: 13.5px; margin: 14px 0 18px; }
+  .ol details.inline-code > summary { list-style: none; cursor: pointer; font-size: 16.5px; line-height: 1.6; margin: 0 0 1em; }
+  .ol details.inline-code > summary::-webkit-details-marker { display: none; }
+  .ol .see-code { white-space: nowrap; }
+  .ol .see-code::after { content: " \25B8"; }
+  .ol details.inline-code[open] .see-code::after { content: " \25BE"; }
+  .ol p.pd, .ol ul.pd li, .ol ol.pd li { font-size: 16.5px; line-height: 1.6; }
+  .ol span.todo { color: #b4541b; font-size: 14px; }
+  hr.pd-split { border-top: 2px dashed var(--line); }
+  .ol p.final.fn { font-size: 14px; color: var(--muted); }
+  hr.ol-split { border: 0; border-top: 2px solid var(--line); margin: 36px 0 18px; }
+.container{max-width:none;margin:0;padding:0}.fig{margin:0}.fig .fignum{display:none}html,body{overflow:hidden}
+</style></head>
+<body><div class="container ol" id="c" style="display:flow-root"></div>
+<script>(function(){var S={"headline": "<div class=\"fig\" id=\"headline\">\n<div class=\"hl4\" id=\"ol-headline\">\n  <div class=\"c\"><div class=\"k cb\">75.5%</div><div class=\"l\">Moves + clock. Correct player found out of 1,490 never-seen titled players. From 20 blitz games each.</div><div class=\"bar\"><i style=\"--v:75.5%;background:var(--both)\"></i></div></div>\n  <div class=\"c\"><div class=\"k cc\">34.1%</div><div class=\"l\">Identified by clock alone (no moves and no board).</div><div class=\"bar\"><i style=\"--v:34.1%;background:var(--clock)\"></i></div></div>\n  <div class=\"c\"><div class=\"k cm\">51.5%</div><div class=\"l\">Identified by moves alone.</div><div class=\"bar\"><i style=\"--v:51.5%;background:var(--moves)\"></i></div></div>\n  <div class=\"c\"><div class=\"k\" style=\"color:var(--muted)\">0.07%</div><div class=\"l\">Random chance: 1 in 1,490.</div><div class=\"bar\"><i style=\"--v:0.07%;min-width:2px;background:var(--base)\"></i></div></div>\n</div>\n</div>", "f-question": "<div class=\"fig\" id=\"f-question\" data-src=\"p12\">\n  <div class=\"full\"></div>\n</div>", "f-row": "<div class=\"fig\" id=\"f-row\" data-src=\"p12\">\n  <div class=\"full\"></div>\n</div>", "f-point": "<div class=\"fig\" id=\"f-point\" data-src=\"p12\">\n  <div class=\"full\"></div>\n</div>", "f-train": "<div class=\"fig\" id=\"f-train\" data-src=\"p12\">\n  <div class=\"full\"></div>\n</div>", "f-stranger": "<div class=\"fig\" id=\"f-stranger\" data-src=\"p12\">\n  <div class=\"full\"></div>\n</div>", "f-proto": "<div class=\"fig\" id=\"f-proto\" data-src=\"p09\">\n  <div class=\"full\"></div>\n</div>", "f-fair": "<div class=\"fig\" id=\"f-fair\" data-src=\"p12\">\n  <div class=\"full\"></div>\n</div>", "n-clock-ladder": "<div class=\"fig\" id=\"n-clock-ladder\">\n  <div class=\"full\"></div>\n</div>", "n-where": "<div class=\"fig\" id=\"n-where\">\n  <div class=\"full\"></div>\n</div>", "f-fast": "<div class=\"fig\" id=\"f-fast\" data-src=\"p03\">\n  <div class=\"pair nowrap\"><div class=\"cell\" id=\"fast-l\"></div><div class=\"cell\" id=\"fast-r\"></div></div>\n</div>", "f-context": "<div class=\"fig\" id=\"f-context\" data-src=\"p04\">\n  <div class=\"full\"></div>\n</div>", "f-gal-slow": "<div class=\"fig\" id=\"f-gal-slow\" data-src=\"p04\">\n  <div class=\"bgrid g3x3\"></div>\n</div>", "f-tempo": "<div class=\"fig\" id=\"f-tempo\" data-src=\"p04\">\n  <div class=\"full\"></div>\n</div>", "f-tilt": "<div class=\"fig\" id=\"f-tilt\" data-src=\"p04\">\n  <div class=\"pair nowrap\"><div class=\"cell\" id=\"tilt-a\"></div><div class=\"cell\" id=\"tilt-b\"></div></div>\n</div>", "f-decay": "<div class=\"fig\" id=\"f-decay\" data-src=\"p06\">\n  <div class=\"full\"></div>\n</div>", "f-accent": "<div class=\"fig\" id=\"f-accent\" data-src=\"p06\">\n  <div class=\"full\"></div>\n</div>", "n-jitter": "<div class=\"fig\" id=\"n-jitter\">\n  <div class=\"full\"></div>\n</div>", "f-ladder": "<div class=\"fig\" id=\"f-ladder\" data-src=\"p12\">\n  <div class=\"full\"></div>\n  <div class=\"twocol\" style=\"margin-top:10px\">\n    <div><h4 class=\"cb\">Helped</h4><ul>\n      <li>More data: using all 17,420 titled Chess.com accounts from 5 monthly snapshots (4.3M games) instead of my initial small sample (I started working before the day-long download completed).</li>\n      <li>Sub-second clocks: more clock accuracy was a big boost. The same games rounded to whole seconds cut clock-only accuracy 1.7&ndash;2.4&times; on two sites.</li>\n      <li>Longer/better training (20 epochs instead of 6, margin warm-up, mean+std pooling): moves 40.7% &rarr; 48.7%, clock 27.4% &rarr; 30.8%, both 65.5% &rarr; 71.5%.</li>\n      <li>One model reading both signals (clock + moves): 73.1% &rarr; 75.5%.</li>\n    </ul></div>\n    <div><h4 style=\"color:var(--muted)\">Didn't Help</h4><ul>\n      <li>Engine (Stockfish) features per move: gave no detectable gain (opposite to my intuition).</li>\n      <li>Merging linked accounts of the same person in training: no gain.</li>\n      <li>Using resignation behavior as a signal: about 1% (I thought it would be higher).</li>\n    </ul></div>\n  </div>\n</div>"};var id=new URLSearchParams(location.search).get("fig");document.getElementById("c").innerHTML=S[id]||"";})();</script>
+<script src="data.js?v=abbe4a30"></script><script src="figs.js?v=b83255ce"></script>
+<script>(function(){var c=document.getElementById("c"),last=0;function send(){var h=Math.ceil(c.getBoundingClientRect().height);if(h&&h!==last){last=h;parent.postMessage({chessFig:1,h:h},"*");}}new ResizeObserver(send).observe(c);addEventListener("load",send);})();</script>
+</body></html>
