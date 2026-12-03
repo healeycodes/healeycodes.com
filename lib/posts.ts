@@ -65,6 +65,7 @@ export function getPostData(id: string) {
     date: matterResult.data.date,
     tags: matterResult.data.tags,
     outdated: matterResult.data.outdated || false,
+    image: matterResult.data.image || null,
   };
 }
 

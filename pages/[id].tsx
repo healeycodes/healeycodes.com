@@ -21,6 +21,7 @@ import { Compiler, Tokenizer, VM } from "../components/visuals/forth/components"
 import { Easy16thOct25Solver, Medium14thOct25Solver, Hard16thOct25Solver } from "../components/visuals/pips/components";
 import { SokobanVisual } from "../components/visuals/sokoban/components";
 import { SurfVisual } from "../components/visuals/surf/components";
+import { ChessVisual } from "../components/visuals/chess/components";
 
 const isVideo = /\.mp4$/;
 
@@ -123,13 +124,14 @@ export default function Post({
   description,
   date,
   outdated,
+  image,
   imageMetadata,
   videoMetadata,
   source,
   prevPost,
   nextPost,
 }) {
-  const seo = { title, description };
+  const seo = { title, description, image };
 
   return (
     <Layout {...seo}>
@@ -222,6 +224,8 @@ export default function Post({
                 return <SokobanVisual key={props.id} id={props.id} />
               } else if (type === "div" && props.className === "surf") {
                 return <SurfVisual key={props.id} id={props.id} caption={props.caption} />
+              } else if (type === "div" && props.className === "chess") {
+                return <ChessVisual key={props.id} id={props.id} caption={props.caption} />
               }
               return React.createElement(type, props, children);
             },
