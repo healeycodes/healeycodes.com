@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Controller: Travelling Salesman of Azeroth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="tsp-page" data-page="controller">
+<div class="tsp-col">
+<h1></h1>
+<p class="lede"></p>
+<div class="tiles">
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+</div>
+<h2 id="loop"></h2>
+<p><code></code><code></code><code></code><code></code><code></code></p>
+<figure class="fig" id="f-controller-loop">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="controller-loop"></div>
+<div class="fig-note"><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code></div>
+</figure>
+<p><a class="figref"></a></p>
+<figure class="fig" id="f-controller-teldrassil">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box" id="controller-teldrassil" data-aspect="4:3"></div>
+<div class="fig-note" id="controller-teldrassil-note"><code></code><code></code><code></code></div>
+</figure>
+<h2 id="steps"></h2>
+<p><code></code><code></code><code></code><code></code><code></code></p>
+<div class="scroll-x"><table>
+<tr><th></th><th></th></tr>
+<tr><td><code></code></td><td><code></code><code></code><code></code><code></code><code></code><code></code></td></tr>
+<tr><td><code></code><code></code><code></code></td><td><a></a></td></tr>
+<tr><td><code></code><code></code></td><td></td></tr>
+<tr><td><code></code><code></code><code></code></td><td></td></tr>
+<tr><td><code></code></td><td></td></tr>
+<tr><td><code></code></td><td></td></tr>
+</table></div>
+<p><code></code></p>
+<pre><code id="controller-route">
+</code></pre>
+<figure class="fig" id="f-controller-steptime">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="controller-steptime"></div>
+<div class="fig-note"><code></code><code></code></div>
+</figure>
+<h2 id="navmesh"></h2>
+<p><code></code><code></code><code></code><code></code><code></code><code></code><code></code></p>
+<figure class="fig" id="f-controller-navmesh-2d">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box" id="nav2d" data-aspect="1:1"></div>
+<div class="fig-note"><code></code><code></code><code></code></div>
+</figure>
+<figure class="fig" id="f-controller-navmesh-3d" data-cap="The server's navmesh (converted for the bot).">
+  <div class="fig-cap"></div>
+  <div class="fig-box" id="nav3d"></div>
+  <div class="fig-note"></div>
+</figure>
+<details class="deep" open>
+<summary></summary>
+<p><code></code><code></code><code></code><code></code><code></code><code></code><code></code></p>
+<p></p>
+</details>
+<h2 id="steering"></h2>
+<p><code></code></p>
+<figure class="fig" id="f-controller-bench">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="controller-bench"></div>
+<div class="fig-note"><code></code><code></code></div>
+</figure>
+<p><b></b><code></code></p>
+<figure class="fig" id="f-controller-steer">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="controller-steer"></div>
+<div class="fig-note" id="controller-steer-note"><code></code><code></code></div>
+</figure>
+<details class="deep" open>
+<summary></summary>
+<p><code></code><code></code><code></code><code></code><code></code><code></code><code></code></p>
+<p><b></b><code></code></p>
+<p><b></b></p>
+</details>
+<p></p>
+<h2 id="threats"></h2>
+<p><code></code></p>
+<figure class="fig" id="f-controller-radar">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box" id="controller-radar" data-aspect="1:1"></div>
+<div class="fig-note" id="controller-radar-note"><code></code><code></code><code></code><code></code><code></code></div>
+</figure>
+<details class="deep" open>
+<summary></summary>
+<p><code></code><code></code><code></code></p>
+<p><a></a><b></b></p>
+<div class="scroll-x"><table>
+<tr><th></th><th class="num"></th></tr>
+<tr><td></td><td class="num"></td></tr>
+<tr><td></td><td class="num"></td></tr>
+<tr><td></td><td class="num"></td></tr>
+<tr><td><code></code></td><td class="num"></td></tr>
+</table></div>
+</details>
+<div class="fail"><b></b><code></code><i></i></div>
+<h2 id="death"></h2>
+<p></p>
+<ol>
+<li></li>
+<li><b></b><b></b></li>
+<li></li>
+<li></li>
+</ol>
+<figure class="fig" id="f-controller-deaths">
+<div class="fig-cap"><b data-fig></b><code></code></div>
+<div class="fig-box plain" id="controller-deaths"></div>
+<div class="fig-note"><code></code><code></code><code></code><code></code><code></code><code></code></div>
+</figure>
+<figure class="fig" id="f-controller-corpsehop">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box" data-scene="route=salesmanviii-1@1h09m31&panels=none"></div>
+<div class="fig-note"><code></code></div>
+</figure>
+<div class="fail"><b></b><code></code><code></code><a></a><code></code><i></i></div>
+<h2 id="policy"></h2>
+<p><a></a><code></code><code></code><code></code></p>
+<figure class="fig" id="f-controller-policy" data-cap="The route depends on the current state and responds to unexpected events.">
+  <div class="fig-cap"></div>
+  <div class="fig-box plain" id="controller-policy"></div>
+  <div class="fig-note"></div>
+</figure>
+<div class="fail"><b></b><code></code><code></code></div>
+<div class="fail"><b></b><code></code><code></code></div>
+<h2 id="supervisor"></h2>
+<p><code></code><code></code><code></code></p>
+<details class="deep" open>
+<summary></summary>
+<p><code></code><code></code><code></code></p>
+<div class="scroll-x"><table>
+<tr><th></th><th></th><th></th></tr>
+<tr><td><code></code></td><td></td><td></td></tr>
+<tr><td><code></code></td><td></td><td></td></tr>
+<tr><td><code></code></td><td></td><td></td></tr>
+<tr><td><code></code></td><td></td><td></td></tr>
+<tr><td><code></code></td><td></td><td><code></code></td></tr>
+</table></div>
+<p><code></code></p>
+</details>
+<h2 id="anticheat"></h2>
+<p><b><code></code></b><code></code></p>
+<p class="src"><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code><code></code></p>
+<h2 id="for-the-article"></h2>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li><a class="figref"></a><a class="figref"></a></li>
+</ul>
+</div>
+<script type="module" src="/tsp-figs/b/p-controller.js"></script>
+
+
+
+</body>
+</html>
