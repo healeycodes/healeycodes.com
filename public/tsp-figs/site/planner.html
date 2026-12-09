@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Planner: Travelling Salesman of Azeroth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>.tsp-col p code,.tsp-col li code,.fig-note code,.src code,td code{overflow-wrap:anywhere;word-break:break-word}.toy-caps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.toy-caps button.pill.used{color:var(--border);border-color:var(--hair)}.toy-out{font-size:14px;line-height:22px;margin-top:6px;min-height:66px}.toy-out b{font-weight:600}.toy-order{font-size:18px;line-height:28px;min-height:28px}</style>
+</head>
+<body class="tsp-page" data-page="planner">
+<div class="tsp-col">
+<h1></h1>
+<p class="lede">
+<i></i>
+</p>
+<p>
+<a></a>
+<a></a></p>
+<h2 id="not-a-tsp"></h2>
+<p><i></i>
+</p>
+<p></p>
+<ul>
+<li><b></b>
+</li>
+<li><b></b>
+</li>
+<li><b></b>
+</li>
+<li><b></b>
+</li>
+</ul>
+<p>
+<i></i>
+<i></i></p>
+<figure class="fig wide" id="f-planner-two-maps">
+  <div class="fig-cap"></div>
+  <div class="fig-row" style="gap: 10px">
+    <div class="fig-box" id="pl-two-a" style="aspect-ratio: 1 / 1"></div>
+    <div class="fig-box" id="pl-two-b" style="aspect-ratio: 1 / 1"></div>
+  </div>
+  <div class="fig-note"></div>
+</figure>
+<figure class="fig" id="f-planner-matrix">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="pl-matrix"></div>
+<div class="fig-controls" id="pl-matrix-pills"></div>
+<div class="fig-note">
+<code></code>
+<code></code></div>
+</figure>
+<p></p>
+<ol>
+<li><b></b></li>
+<li><b></b></li>
+<li><b></b>
+<i></i>
+</li>
+</ol>
+<p>
+</p>
+<figure class="fig" id="f-planner-orders">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="pl-orders"></div>
+<div class="fig-note">
+<code></code><code></code></div>
+</figure>
+<h2 id="graph"></h2>
+<p>
+<i></i>
+</p>
+<figure class="fig wide" id="f-planner-graph" data-cap="This world model/graph is an input to the planner.">
+  <div class="fig-cap"></div>
+  <div class="fig-box" id="pl-graph" data-aspect="16:9"></div>
+  <div class="fig-controls" id="pl-graph-pills"></div>
+  <div class="fig-note"></div>
+</figure>
+<h2 id="evolution"></h2>
+<p>
+</p>
+<figure class="fig wide" id="f-planner-versions">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="pl-versions"></div>
+<div class="fig-note">
+</div>
+</figure>
+<p></p>
+<ul>
+<li><b></b>
+</li>
+<li><b></b>
+</li>
+<li><b></b>
+</li>
+</ul>
+<h2 id="policy"></h2>
+<p><i></i>
+</p>
+<figure class="fig wide" id="f-planner-actions" data-cap="The initial order that the final runs started with, based on the collected leg data.">
+  <div class="fig-cap"></div>
+  <div class="fig-box" id="pl-actions" data-aspect="16:9"></div>
+  <div class="fig-note"></div>
+</figure>
+<p>
+</p>
+<figure class="fig" id="f-planner-fan">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="pl-fan"></div>
+<div class="fig-note"><code></code>
+<code></code><code></code><code></code>
+<code></code></div>
+</figure>
+<p>
+</p>
+<figure class="fig wide" id="f-planner-legs">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="pl-legs"></div>
+<div class="fig-note"><code></code>
+<code></code></div>
+</figure>
+<h2 id="toy"></h2>
+<p>
+</p>
+<figure class="fig" id="f-planner-toy">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain auto" style="padding:12px 14px;background:var(--panel)">
+<div class="toy-caps" id="toy-caps"></div>
+<div class="toy-order" id="toy-order"></div>
+<div class="toy-out" id="toy-out"></div>
+<div><button class="pill" id="toy-reset"></button><button class="pill" id="toy-best"></button></div>
+</div>
+<div class="fig-note"><code></code><code></code>
+</div>
+</figure>
+<h2 id="death-edges"></h2>
+<p>
+<a></a>
+<a></a></p>
+<figure class="fig wide" id="f-planner-deaths">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box" id="pl-deaths" data-aspect="16:9"></div>
+<div class="fig-controls" id="pl-deaths-pills"></div>
+<div class="fig-note"><code></code><code></code>
+<code></code><code></code></div>
+</figure>
+<h2 id="hearth"></h2>
+<p>
+</p>
+<figure class="fig wide" id="f-planner-hearth">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="pl-hearth"></div>
+<div class="fig-note"><code></code></div>
+</figure>
+<h2 id="continuations"></h2>
+<p>
+</p>
+<figure class="fig" id="f-planner-gap">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="pl-gap"></div>
+<div class="fig-note"><code></code>
+<code></code><code></code></div>
+</figure>
+<div class="fail"><b></b><code></code>
+<code></code>
+<code></code>
+</div>
+<p class="src"><code></code>
+<code></code><code></code>
+<code></code><code></code><code></code>
+<code></code><code></code></p>
+<h2 id="for-the-article"></h2>
+<ul>
+<li><i></i></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li><a class="figref"></a></li>
+</ul>
+</div>
+<script type="module" src="/tsp-figs/b/p-planner.js"></script>
+
+</body>
+</html>

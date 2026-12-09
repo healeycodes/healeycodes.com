@@ -22,6 +22,7 @@ import { Easy16thOct25Solver, Medium14thOct25Solver, Hard16thOct25Solver } from 
 import { SokobanVisual } from "../components/visuals/sokoban/components";
 import { SurfVisual } from "../components/visuals/surf/components";
 import { ChessVisual } from "../components/visuals/chess/components";
+import { TspVisual } from "../components/visuals/tsp/components";
 
 const isVideo = /\.mp4$/;
 
@@ -226,6 +227,8 @@ export default function Post({
                 return <SurfVisual key={props.id} id={props.id} caption={props.caption} />
               } else if (type === "div" && props.className === "chess") {
                 return <ChessVisual key={props.id} id={props.id} caption={props.caption} />
+              } else if (type === "div" && props.className === "tsp") {
+                return <TspVisual key={props.id} id={props.id} caption={props.caption} />
               }
               return React.createElement(type, props, children);
             },

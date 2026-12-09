@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fifteen attempts: Travelling Salesman of Azeroth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<style>.maps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px}.maps-grid .cell .fig-box{aspect-ratio:16 / 10}.maps-grid .cell .t{font-size:11.5px;line-height:15px;margin:3px 0 0;color:var(--light-text)}.maps-grid .cell .t b{color:var(--text);font-weight:600}@media(max-width:600px){.maps-grid{grid-template-columns:1fr 1fr}}.att{border-top:1px solid var(--hair);padding-top:4px}.att h3{margin-top:20px}.att .meta{font-size:13px;line-height:19px;color:var(--light-text);margin:4px 0 0}table.strict td,table.strict th{text-align:center}table.strict td:nth-child(2),table.strict th:nth-child(2),table.strict td:last-child,table.strict th:last-child{text-align:left}</style>
+</head>
+<body class="tsp-page" data-page="attempts">
+<div class="tsp-col">
+<h1></h1>
+<p class="lede">
+</p>
+<p>
+</p>
+<div class="tiles">
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+<div class="tile"><div class="v"></div><div class="k"></div></div>
+</div>
+<figure class="fig" id="f-att-times" data-cap="A roughly representative selection of full runs.">
+  <div class="fig-cap"></div>
+  <div class="fig-box plain" id="att-times"></div>
+  <div class="fig-note"></div>
+</figure>
+<h2 id="timeline"></h2>
+<p><a class="figref"></a>
+</p>
+<figure class="fig wide" id="f-att-strips">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="att-strips"></div>
+<div class="fig-note"><code></code>
+</div>
+</figure>
+<figure class="fig" id="f-att-order">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="att-order"></div>
+<div class="fig-note"></div>
+</figure>
+<h2 id="each"></h2>
+<p></p>
+<div class="att" id="a1"><h3></h3>
+<p>
+</p></div>
+<div class="att" id="a3"><h3></h3>
+<p class="meta"><code></code></p>
+<p>
+</p></div>
+<div class="att" id="a4"><h3></h3>
+<p class="meta"><code></code></p>
+<p>
+</p></div>
+<div class="att" id="a5"><h3><code></code></h3>
+<p class="meta"><code></code></p>
+<p>
+<a></a></p></div>
+<div class="att" id="a8"><h3></h3>
+<p class="meta"><code></code></p>
+<p>
+<a></a>
+</p></div>
+<div class="att" id="a11"><h3></h3>
+<p class="meta"><code></code></p>
+<p><b></b>
+</p></div>
+<div class="att" id="a12"><h3></h3>
+<p class="meta"><code></code></p>
+<p><code></code>
+<a></a></p></div>
+<div class="att" id="a13"><h3></h3>
+<p class="meta"><code></code></p>
+<p>
+</p></div>
+<div class="att" id="a14"><h3></h3>
+<p class="meta"><code></code></p>
+<p>
+</p></div>
+<div class="att" id="a15"><h3></h3>
+<p class="meta"><code></code></p>
+<p>
+</p></div>
+<h2 id="splits"></h2>
+<figure class="fig" id="f-att-splits">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="scroll-x"><table id="att-splits"></table></div>
+<div class="fig-note"><code></code></div>
+</figure>
+<h2 id="time"></h2>
+<figure class="fig" id="f-att-states">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="att-states"></div>
+<div class="fig-note"></div>
+</figure>
+<figure class="fig" id="f-att-deaths">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="att-deaths"></div>
+<div class="fig-note"><code></code></div>
+</figure>
+<figure class="fig wide" id="f-att-maps">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="maps-grid" id="att-maps"></div>
+<div class="fig-note">
+<code></code></div>
+</figure>
+<h2 id="tborg"></h2>
+<p>
+</p>
+<figure class="fig" id="f-att-tborg">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="att-tborg"></div>
+<div class="fig-note"></div>
+</figure>
+<h3 id="killers"></h3>
+<p>
+<span id="att-killers-n"></span>
+</p>
+<figure class="fig" id="f-att-killers">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="fig-box plain" id="att-killers"></div>
+<div class="fig-note"><code></code>
+<code></code><code></code></div>
+</figure>
+<h2 id="strict"></h2>
+<p>
+</p>
+<figure class="fig" id="f-att-strict">
+<div class="fig-cap"><b data-fig></b></div>
+<div class="scroll-x"><table class="strict" id="att-strict"></table></div>
+<div class="fig-note"><b style="color:var(--red)"></b>
+</div>
+</figure>
+<details class="deep" open>
+<summary></summary>
+<div class="scroll-x"><table id="att-table"></table></div>
+<p>
+<code></code>
+<a></a></p>
+<p>
+</p>
+</details>
+<p class="src"><code></code><code></code>
+<code></code><code></code><code></code><code></code></p>
+<h2 id="article"></h2>
+<ul>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li></li>
+<li><a class="figref"></a><a class="figref"></a></li>
+</ul>
+</div>
+<script type="module" src="/tsp-figs/b/p-attempts.js"></script>
+
+</body>
+</html>
