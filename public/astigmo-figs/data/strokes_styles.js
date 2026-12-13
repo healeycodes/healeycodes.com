@@ -1,0 +1,1 @@
+window.STROKES_STYLES={};

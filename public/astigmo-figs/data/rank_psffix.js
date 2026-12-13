@@ -1,0 +1,1 @@
+window.RANK_PSFFIX={Menlo:{code:.9001,ci:[.8966,.9037]},"SF Mono":{code:.9197,ci:[.9163,.9229]},"Atkinson Hyperlegible Mono":{code:.9372,ci:[.9343,.94]},"Fira Code":{code:.9393,ci:[.9364,.9421]},"JetBrains Mono":{code:.876,ci:[.8721,.8799]}};

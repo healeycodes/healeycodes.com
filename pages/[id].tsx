@@ -23,6 +23,7 @@ import { SokobanVisual } from "../components/visuals/sokoban/components";
 import { SurfVisual } from "../components/visuals/surf/components";
 import { ChessVisual } from "../components/visuals/chess/components";
 import { TspVisual } from "../components/visuals/tsp/components";
+import { AstigmoVisual } from "../components/visuals/astigmo/components";
 
 const isVideo = /\.mp4$/;
 
@@ -229,6 +230,8 @@ export default function Post({
                 return <ChessVisual key={props.id} id={props.id} caption={props.caption} />
               } else if (type === "div" && props.className === "tsp") {
                 return <TspVisual key={props.id} id={props.id} caption={props.caption} />
+              } else if (type === "div" && props.className === "astigmo") {
+                return <AstigmoVisual key={props.id} id={props.id} caption={props.caption} />
               }
               return React.createElement(type, props, children);
             },

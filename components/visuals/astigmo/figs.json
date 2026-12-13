@@ -1,0 +1,97 @@
+{
+ "terminal": {
+  "page": "family.html",
+  "h": 314,
+  "m": 349
+ },
+ "floor2": {
+  "page": "index.html",
+  "h": 310,
+  "m": 162
+ },
+ "eye-diagram": {
+  "page": "ground-up.html",
+  "h": 484,
+  "m": 344
+ },
+ "psf": {
+  "page": "ground-up.html",
+  "h": 179,
+  "m": 365
+ },
+ "hv": {
+  "page": "ground-up.html",
+  "h": 213,
+  "m": 172
+ },
+ "weights": {
+  "page": "ground-up.html",
+  "h": 230,
+  "m": 497
+ },
+ "windows": {
+  "page": "ground-up.html",
+  "h": 226,
+  "m": 222
+ },
+ "reader": {
+  "page": "ground-up.html",
+  "h": 243,
+  "m": 410
+ },
+ "strokes": {
+  "page": "ground-up.html",
+  "h": 254,
+  "m": 133
+ },
+ "numbers": {
+  "page": "ground-up.html",
+  "h": 336,
+  "m": 546
+ },
+ "descent": {
+  "page": "ground-up.html",
+  "h": 170,
+  "m": 104
+ },
+ "evolve": {
+  "page": "evolution.html",
+  "h": 146,
+  "m": 247
+ },
+ "loop": {
+  "page": "ground-up.html",
+  "h": 310,
+  "m": 310
+ },
+ "asyncloop": {
+  "page": "evolution.html",
+  "h": 378,
+  "m": 539
+ },
+ "taste": {
+  "page": "cleanup.html",
+  "h": 203,
+  "m": 148
+ },
+ "export": {
+  "page": "cleanup.html",
+  "h": 521,
+  "m": 401
+ },
+ "flashtest": {
+  "page": "results.html",
+  "h": 226,
+  "m": 215
+ },
+ "leaderboard": {
+  "page": "results.html",
+  "h": 265,
+  "m": 337
+ },
+ "charset": {
+  "page": "family.html",
+  "h": 600,
+  "m": 891
+ }
+}
