@@ -74,7 +74,7 @@ export function Styles() {
                 font-variant-numeric: tabular-nums;
             }
             .sk-mono {
-                font-family: 'IBM Plex Mono', monospace;
+                font-family: var(--font-mono), monospace;
                 font-size: 12px;
             }
             .sk-board {
@@ -150,7 +150,7 @@ export function Figure({ title, sub, children, innerRef }: { title?: string; sub
 }
 
 // Width of an element, re-measured on resize. Starts at `initial` for the server render.
-export function useWidth<T extends HTMLElement>(initial = 697): [React.RefObject<T>, number] {
+export function useWidth<T extends HTMLElement>(initial = 697): [React.RefObject<T | null>, number] {
     const ref = useRef<T>(null);
     const [w, setW] = useState(initial);
     useEffect(() => {
@@ -171,7 +171,7 @@ export function fit(width: number, cols: number, max = 2): number {
 }
 
 // True while the element is on screen and the tab is visible; animations idle otherwise.
-export function useOnScreen<T extends HTMLElement>(ref: React.RefObject<T>): boolean {
+export function useOnScreen<T extends HTMLElement>(ref: React.RefObject<T | null>): boolean {
     const [on, setOn] = useState(false);
     useEffect(() => {
         const el = ref.current;

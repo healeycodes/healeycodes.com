@@ -64,8 +64,7 @@ export default function BitboardVisualizer({ codeLines, steps, stepDelay = 2000 
       <pre>
         <Code options={{ highlightLines: currentStep?.highlightLines.map(line => line - 1) }}
           language="javascript"
-          children={codeLines.join("\n")}
-        />
+        >{codeLines.join("\n")}</Code>
       </pre>
 
       <div className="board-container">
@@ -199,7 +198,7 @@ export default function BitboardVisualizer({ codeLines, steps, stepDelay = 2000 
           width: 100%;
           max-width: 448px;
           margin-top: 0.25rem;
-          font-family: "IBM Plex Mono", monospace;
+          font-family: var(--font-mono), monospace;
           font-size: 0.875rem;
         }
 

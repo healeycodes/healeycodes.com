@@ -34,8 +34,8 @@ export class Maze {
   width: number;
   height: number;
   cells: Cell[][];
-  start: Cell | null;
-  end: Cell | null;
+  start!: Cell | null;
+  end!: Cell | null;
 
   constructor(width: number, height: number) {
     this.width = width;

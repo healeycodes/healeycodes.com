@@ -62,13 +62,8 @@ async function bfsFurthestCell(
       await new Promise((r) => setTimeout(r, stepTime));
     }
 
-    const item = queue.shift();
-    let cell;
-    let dist;
-    if (item) {
-      cell = item.cell
-      dist = item.dist
-    }
+    // Non-empty: checked by the loop condition
+    const { cell, dist } = queue.shift()!;
     
     if (dist > maxDist) {
       maxDist = dist;

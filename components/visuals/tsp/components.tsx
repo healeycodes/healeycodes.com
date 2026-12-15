@@ -76,7 +76,7 @@ function prefetchShared() {
     const go = () => PREFETCH.forEach((href) => {
         const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l);
     });
-    const idle = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1000));
+    const idle = () => ('requestIdleCallback' in window ? window.requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1000));
     if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
 }
 
@@ -174,9 +174,9 @@ export function TspVisual({ id, caption }: { id: string; caption?: string }) {
                     />
                 ) : null}
                 {noGL ? (
-                    <div style={cover}><span style={{ fontFamily: '"Inter", system-ui, sans-serif', fontSize: 11, color: '#55555f' }}>WebGL2 required.</span></div>
+                    <div style={cover}><span style={{ fontFamily: "var(--font-sans), system-ui, sans-serif", fontSize: 11, color: '#55555f' }}>WebGL2 required.</span></div>
                 ) : live && slow && !ready && !fig.render ? (
-                    <div style={cover}><span style={{ fontFamily: '"Inter", system-ui, sans-serif', fontSize: 11, color: '#55555f' }}>Loading...</span></div>
+                    <div style={cover}><span style={{ fontFamily: "var(--font-sans), system-ui, sans-serif", fontSize: 11, color: '#55555f' }}>Loading...</span></div>
                 ) : null}
             </div>
             {caption ? <p className="tsp-cap" style={{ fontSize: 14, lineHeight: 1.5, color: 'var(--light-text)', margin: '8px 0 0' }}>{caption}</p> : null}

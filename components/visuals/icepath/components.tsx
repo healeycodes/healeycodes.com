@@ -105,7 +105,7 @@ function pop(stack: (string | number)[]): string | number {
     return top;
 }
 
-let lastOp: Record<string, string> = {};
+const lastOp: Record<string, string> = {};
 async function render(fp: string, file: string, cursor: Cursor, stack: (string | number)[], stdout: (string | number)[], setTerminal: (nodes: SetStateAction<React.ReactNode[]>) => void) {
     const idx = cursor.x + cursor.y * (file.indexOf('\n') + 1);
     const op = file[idx] ? opMap[file[idx]] : undefined;
@@ -145,7 +145,7 @@ async function render(fp: string, file: string, cursor: Cursor, stack: (string |
                     --dim: #9ca3af;
                     background: var(--bg);
                     color: var(--fg);
-                    font-family: "IBM Plex Mono", monospace;
+                    font-family: var(--font-mono), monospace;
                     font-size: 14px;
                     line-height: 1.25;
                     padding: 12px 14px;
@@ -220,7 +220,7 @@ async function run(fp: string, file: string, shouldStop: () => boolean, setTermi
 
     const stack: (string | number)[] = [];
     let cursor: Cursor = findInit(grid);
-    let stdout: (string | number)[] = [];
+    const stdout: (string | number)[] = [];
 
     let exit = false
     while (true) {

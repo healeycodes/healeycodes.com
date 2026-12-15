@@ -4,44 +4,60 @@ import matter from "gray-matter";
 
 const POSTS_DIRECTORY = path.join(process.cwd(), "posts");
 
-export function getAllPostIds() {
-  const fileNames = fs.readdirSync(POSTS_DIRECTORY);
+export type PostMeta = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+};
 
-  return fileNames.map((fileName) => {
-    return {
-      params: {
-        id: fileName.replace(".md", ""),
-      },
-    };
-  });
+export type Post = PostMeta & {
+  content: string;
+  outdated: boolean;
+  image: string | null;
+};
+
+export type PostLink = Pick<PostMeta, "id" | "title">;
+
+function getPostFileNames(): string[] {
+  return fs.readdirSync(POSTS_DIRECTORY).filter((fileName) => fileName.endsWith(".md"));
 }
 
-export function getSortedPostsData() {
-  // Get directory names under /posts
-  const fileNames = fs.readdirSync(POSTS_DIRECTORY);
+function idFromFileName(fileName: string): string {
+  return fileName.replace(/\.md$/, "");
+}
 
-  const allPostsData = fileNames.map((fileName) => {
-    // Read markdown file as string
-    const fullPath = path.join(POSTS_DIRECTORY, path.join(fileName));
+export function getAllPostIds() {
+  return getPostFileNames().map((fileName) => ({
+    params: {
+      id: idFromFileName(fileName),
+    },
+  }));
+}
+
+// Every post page calls this (for next/prev links), so cache it per build worker.
+let sortedPostsCache: PostMeta[] | null = null;
+
+export function getSortedPostsData(): PostMeta[] {
+  if (sortedPostsCache && process.env.NODE_ENV === "production") {
+    return sortedPostsCache;
+  }
+
+  const allPostsData = getPostFileNames().map((fileName) => {
+    const fullPath = path.join(POSTS_DIRECTORY, fileName);
     const fileContents = fs.readFileSync(fullPath, "utf8");
-
-    // Use gray-matter to parse the post metadata section
     const matterResult = matter(fileContents);
 
-    // Combine the data with the id
     return {
-      id: fileName.replace(".md", ""),
-      // Could also grab content, not yet required
-      // content: matterResult.content,
+      id: idFromFileName(fileName),
       title: matterResult.data.title,
       description: matterResult.data.description,
       date: matterResult.data.date,
-      tags: matterResult.data.tags,
     };
   });
 
-  // Sort posts by date
-  return allPostsData.sort(({ date: a }, { date: b }) => {
+  // Sort posts by date, newest first
+  sortedPostsCache = allPostsData.sort(({ date: a }, { date: b }) => {
     if (a < b) {
       return 1;
     } else if (a > b) {
@@ -50,9 +66,10 @@ export function getSortedPostsData() {
       return 0;
     }
   });
+  return sortedPostsCache;
 }
 
-export function getPostData(id: string) {
+export function getPostData(id: string): Post {
   const fullPath = path.join(POSTS_DIRECTORY, `${id}.md`);
   const fileContents = fs.readFileSync(fullPath, "utf8");
   const matterResult = matter(fileContents);
@@ -63,43 +80,23 @@ export function getPostData(id: string) {
     title: matterResult.data.title,
     description: matterResult.data.description,
     date: matterResult.data.date,
-    tags: matterResult.data.tags,
     outdated: matterResult.data.outdated || false,
     image: matterResult.data.image || null,
   };
 }
 
-export function getNextAndPrevPosts(id: string) {
-  const allPosts = getSortedPostsData()
-    .map((post) => post.id)
-    .reverse();
+export function getNextAndPrevPosts(id: string): {
+  previous: PostLink | null;
+  next: PostLink | null;
+} {
+  // Oldest first
+  const allPosts = [...getSortedPostsData()].reverse();
+  const i = allPosts.findIndex((post) => post.id === id);
+  const toLink = (post: PostMeta | undefined): PostLink | null =>
+    post ? { id: post.id, title: post.title } : null;
 
-  if (allPosts.length === 0) {
+  if (i === -1) {
     return { previous: null, next: null };
-  } else if (allPosts.length === 1) {
-    return { previous: allPosts[0], next: null };
   }
-
-  for (let i = 0; i < allPosts.length; i++) {
-    if (allPosts[i] === id) {
-      if (i === 0) {
-        return { previous: null, next: allPosts[i + 1] };
-      } else if (i + 1 < allPosts.length) {
-        return { previous: allPosts[i - 1], next: allPosts[i + 1] };
-      }
-      return { previous: allPosts[i - 1], next: null };
-    }
-  }
-}
-
-export function getPostsFilteredByTag(tag: string) {
-  return getSortedPostsData().filter((post) => post.tags.includes(tag));
-}
-
-export function getAllTags() {
-  const tags = new Set();
-  getSortedPostsData().forEach((post) => {
-    post.tags.forEach(tags.add, tags);
-  });
-  return Array.from(tags);
+  return { previous: toLink(allPosts[i - 1]), next: toLink(allPosts[i + 1]) };
 }

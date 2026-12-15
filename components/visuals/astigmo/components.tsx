@@ -19,7 +19,7 @@ function prefetchShared() {
     const go = () => (ASSETS as string[]).forEach((href) => {
         const l = document.createElement('link'); l.rel = 'prefetch'; l.href = href; document.head.appendChild(l);
     });
-    const idle = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1000));
+    const idle = () => ('requestIdleCallback' in window ? window.requestIdleCallback(go, { timeout: 3000 }) : setTimeout(go, 1000));
     if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
 }
 
