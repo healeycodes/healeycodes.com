@@ -78,7 +78,7 @@ async function wilsonsAlgorithm(maze: Maze, ctx: CanvasRenderingContext2D, cance
         // Perform a random walk until reaching a cell already in the maze
         while (!visited.has(current)) {
             path.push(current);
-            let next = randomMember(current.uncarvedEdges());
+            const next = randomMember(current.uncarvedEdges());
 
             // If a loop is formed, erase that section of the path
             const loopIndex = path.indexOf(next);
@@ -115,7 +115,7 @@ async function wilsonsAlgorithm(maze: Maze, ctx: CanvasRenderingContext2D, cance
 }
 
 const componentForMaze = (mazeFunction: (maze: Maze, ctx: CanvasRenderingContext2D, cancelSignal: AbortSignal, stepTime: number) => void) => {
-    return () => {
+    return function MazeVisual() {
         const canvasRef = useRef<HTMLCanvasElement>(null);
         const [stepTime, setStepTime] = useState(150);
         const [mazeSize, setMazeSize] = useState(11);

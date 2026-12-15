@@ -12,6 +12,7 @@ import { generateRssFeed } from "../lib/rss";
 import { getAllNotes } from "../lib/notes";
 
 import { Fibonacci } from "../components/visuals/icepath/components";
+import vercelChangelogs from "../data/vercel-changelogs.json";
 
 export async function getStaticProps() {
   await generateRssFeed();
@@ -27,42 +28,54 @@ export async function getStaticProps() {
     getAllNotes().reduce((count, current) => count + current.content.split(" ").length, 0)
   return {
     props: {
-      allPostsData,
+      postCount: allPostsData.length,
       description: siteConfig.SITE_DESC,
       words,
     },
   };
 }
 
-export default function Home({ allPostsData, description, words }) {
+export default function Home({ postCount, description, words }: { postCount: number, description: string, words: number }) {
   function numberWithCommas(x: number) {
     // https://stackoverflow.com/a/2901298
     return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   }
   return (
-    <Layout title="Blog" description={description}>
+    <Layout title="Blog" socialTitle={siteConfig.SITE_TITLE} description={description}>
       <main>
         <div className="intro">
           <h1>Intro</h1>
           <p>
-            Hello and welcome to my website. I'm a software engineer who writes about software. I've
+            Hello and welcome to my website. I've
             written {numberWithCommas(words)} words
-            across <Link href="/articles">{allPostsData.length} articles</Link> on
+            across <Link href="/articles">{postCount} articles</Link> on
             this <a href={siteConfig.REPO_URL}>open source</a> website. These
             articles have reached the front page of Hacker
             News <a href="https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=healeycodes.com%20-queuedle&sort=byPopularity&type=story">25 times</a>.
           </p>
           <p>
-            I've worked at Vercel since 2021, mostly on the distributed build pipeline that runs untrusted customer code, as well as the underlying platform that powers Vercel's compute products.
+            I've worked as a Member of Technical Staff at Vercel since 2021, mostly on the distributed build pipeline that runs untrusted customer code, as well as the underlying compute platform, website, and CLI. I keep a list of the <Link href="/vercel-changelogs">{vercelChangelogs.length} changelogs</Link> I've been an author on.
           </p>
-          {/* Maybe link to latest? */}
-          {/* <p>
-            My latest article is <Link href={`/${allPostsData[0].id}`}>{allPostsData[0].title}</Link>.
-          </p> */}
           <p>
-            I enjoy understanding how things work and how that understanding can be communicated. Like <Link href="/the-math-behind-counter-strike-surfing">the math behind Counter-Strike surfing</Link>, or how SIMD can make some programs <Link href="/counting-words-at-simd-speed">orders of magnitude quicker</Link>, or <Link href="/what-makes-llm-tokenization-slow">what makes LLM tokenization slow</Link>.
+            I really enjoy researching and coming up with interesting questions and answers. I used to strongly identify as a "software engineer" but I'm trying to detach from that label so that I'm not limited by it.
           </p>
           <p>My <Link href="/introducing-the-worlds-strongest-sokoban-solver">state-of-the-art Sokoban solver</Link> has been independently verified as the strongest Sokoban solver in the world, leading both the Open Test Suite and Large Test Suite.</p>
+          <p>
+            I contributed novel chess research by training a model to measure how much move timings can help de-anonymize players via their <Link href="/fingerprinting-chess-players-by-their-move-timings">chess fingerprint</Link>.
+          </p>
+          <p>
+            My most popular article so far has been <Link href="/the-math-behind-counter-strike-surfing">The Math Behind Counter-Strike Surfing</Link>, which dives into Source engine physics and surf maps, as well as <Link href="/the-math-behind-counter-strike-surfing#my-surfing-bot">autonomous map exploration</Link>.
+          </p>
+          <p>
+            I'm a big fan of optimization-shaped problems and speedrunning, and I combined these by creating a new World of Warcraft speedrun called <Link href="/the-travelling-salesman-of-azeroth">The Travelling Salesman of Azeroth</Link> and showed how to model a game world and plan/execute optimal routes with bots.
+          </p>
+          <h2>Before Agents</h2>
+          <p>
+            Before the AI/LLM/agent evolution, my ability (like everyone's) was far more constrained! So these projects are a little smaller in scope. They are a mixture of exploration and trying to build a deep understanding of software/systems/algorithms.
+          </p>
+          <p>
+            I wrote about how SIMD can make some programs <Link href="/counting-words-at-simd-speed">orders of magnitude quicker</Link>, and <Link href="/what-makes-llm-tokenization-slow">what makes LLM tokenization slow</Link>.
+          </p>
           <p>
             I wrote <Link href="/maybe-the-fastest-disk-usage-program-on-macos">one of the fastest disk-usage programs on macOS</Link> by
             using macOS-specific system calls, and then
@@ -70,14 +83,14 @@ export default function Home({ allPostsData, description, words }) {
             also showed how to beat the performance of <code>grep</code> by just <Link href="/beating-grep-with-go">using goroutines</Link>.
           </p>
           <p>
-            I like learning by building things from scratch; like a <Link href="/building-a-runtime-with-quickjs">JavaScript runtime</Link>, a <Link href="/building-a-shell">tiny shell</Link>, and <Link href="/a-fair-cancelable-semaphore-in-go">a fair, and cancelable semaphore in Go</Link>.
+            I like learning by building things from scratch; like a <Link href="/building-a-runtime-with-quickjs">JavaScript runtime</Link> and a <Link href="/building-a-shell">tiny shell</Link>.
           </p>
           <p>
             My <Link href="/installing-npm-packages-very-quickly">experimental package manager</Link> uses simple concurrency patterns to be faster than every package manager aside from Bun (mine is 11% slower) when cold-installing from a lockfile.
           </p>
           <p>
             I've created a few small programming languages and related tools, including a <Link href="/compiling-a-forth"> Forth compiler</Link>, a <Link href="/lisp-to-javascript-compiler">Lisp-to-JavaScript compiler</Link>, which I turned into an <Link href="/lisp-compiler-optimizations">optimizing compiler</Link>, and for which I wrote a <Link href="/compiling-lisp-to-bytecode-and-running-it">bytecode VM</Link>.
-            I also built an <Link href="/adding-for-loops-to-an-interpreter">interpreted language</Link> with a C-style syntax, which I <Link href="/profiling-and-optimizing-an-interpreter">profiled and made faster</Link>; I later added a <Link href="/a-custom-webassembly-compiler">WebAssembly compiler</Link> and a <Link href="/adding-a-line-profiler-to-my-language">line profiler</Link>. I also <Link href="/porting-boolrule-to-rust">ported an expression engine</Link> to Rust, and looked into how a compiler can <Link href="/a-tiny-compiler-for-data-parallel-kernels">rewrite kernel loops for explicit data parallelism</Link>.
+            I also built an <Link href="/adding-for-loops-to-an-interpreter">interpreted language</Link> with a C-style syntax, which I <Link href="/profiling-and-optimizing-an-interpreter">profiled and made faster</Link>; I later added a <Link href="/a-custom-webassembly-compiler">WebAssembly compiler</Link>. I also wrote a tiny compiler that <Link href="/a-tiny-compiler-for-data-parallel-kernels">rewrites plain loops into data-parallel kernels</Link>.
           </p>
           <p>
             One of my favorite compiler hacks is <Link href="/adding-defer-to-the-typescript-compiler">adding Go's defer to the TypeScript compiler</Link>.
@@ -87,7 +100,7 @@ export default function Home({ allPostsData, description, words }) {
           </p>
           <Fibonacci />
           <p>
-            I really enjoy games (chess, scrabble, sudoku), puzzles, and solvers. I built my <Link href="/building-my-own-chess-engine">own chess engine</Link>, and created visualizations for understanding <Link href="/visualizing-chess-bitboards">how bitboards can be used to store chess game state</Link>. I wrote about <Link href="/building-game-prototypes-with-love">building game prototypes in Lua</Link>, how to <Link href="/2d-multiplayer-from-scratch">build 2D multiplayer from scratch</Link>, a daily puzzle game I designed called <Link href="/how-i-made-queuedle">Queuedle</Link>, a <Link href="/solving-queuedle">solver for it</Link>, and some <Link href="/generating-mazes">maze generation algorithms</Link>.
+            I really enjoy games (chess, scrabble, sudoku), puzzles, and solvers. I built my <Link href="/building-my-own-chess-engine">own chess engine</Link>, and created visualizations for understanding <Link href="/visualizing-chess-bitboards">how bitboards can be used to store chess game state</Link>. I wrote about how to <Link href="/2d-multiplayer-from-scratch">build 2D multiplayer from scratch</Link>, a daily puzzle game I designed called <Link href="/how-i-made-queuedle">Queuedle</Link>, and some <Link href="/generating-mazes">maze generation algorithms</Link>.
           </p>
           <p>
             My favorite solver I've worked on is <Link href="/solving-nyt-pips-puzzle">for The New York Times' Pips puzzle</Link>.
@@ -96,11 +109,12 @@ export default function Home({ allPostsData, description, words }) {
             I'm a big fan of classic FPS games like Quake and Counter-Strike. I worked on a tool to <Link href="/rendering-counter-strike-demos-in-the-browser">analyze Counter-Strike demos in the browser</Link>, and a program that <Link href="/compressing-cs2-demos">compresses Counter-Strike demos by 13×</Link>.
           </p>
           <p>
-            I did a <Link href="/my-time-at-the-recurse-center">six-week batch at the Recurse Center</Link> where I worked on many projects and paired with many excellent programmers. One of the projects I worked on was a text editor that I <Link href="/making-a-text-editor-with-a-game-engine">built using a game engine</Link>, and to which I <Link href="/implementing-highlighting-search-and-undo">added highlighting, search, and undo</Link>.
+            I did a <Link href="/my-time-at-the-recurse-center">six-week batch at the Recurse Center</Link> where I worked on many projects and paired with many excellent programmers. One of the projects I worked on was a text editor that I <Link href="/making-a-text-editor-with-a-game-engine">built using a game engine</Link>.
           </p>
           <p>
             I've written about <Link href="/sandboxing-javascript-code">how to sandbox JavaScript</Link> using Deno, how to <Link href="/running-untrusted-python-code">sandbox Python using seccomp</Link>, and how to take over the <code>getrandom</code> system call <Link href="/making-python-less-random">using ptrace</Link>.
           </p>
+          <h2>The Author</h2>
           <Image
             src={mePresenting}
             placeholder="blur"

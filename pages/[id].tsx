@@ -4,58 +4,70 @@ import imageSize from "image-size";
 import mp4box from 'mp4box';
 
 import React from "react";
+import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 
 import Markdown from "markdown-to-jsx";
-import { getAllPostIds, getPostData, getNextAndPrevPosts } from "../lib/posts";
+import { getAllPostIds, getPostData, getNextAndPrevPosts, PostLink } from "../lib/posts";
 
 import Layout from "../components/layout";
 import SpacedImage from "../components/image";
 import Code from "../components/code";
+import type { Language } from "prism-react-renderer";
 import Date from "../components/date";
 import Newsletter from "../components/newsletter";
-import { AldousBroder, IntroMaze, RandomDFS, TreeDiameter, WilsonsAlgorithm } from "../components/visuals/mazes/components";
-import { KnightAttack, WhitePawnAttacks } from "../components/visuals/bitboards/components";
-import { Fibonacci, HelloWorld, Ladder } from "../components/visuals/icepath/components";
-import { Compiler, Tokenizer, VM } from "../components/visuals/forth/components";
-import { Easy16thOct25Solver, Medium14thOct25Solver, Hard16thOct25Solver } from "../components/visuals/pips/components";
-import { SokobanVisual } from "../components/visuals/sokoban/components";
-import { SurfVisual } from "../components/visuals/surf/components";
-import { ChessVisual } from "../components/visuals/chess/components";
-import { TspVisual } from "../components/visuals/tsp/components";
-import { AstigmoVisual } from "../components/visuals/astigmo/components";
+import { renderVisual } from "../components/visuals/registry";
 
 const isVideo = /\.mp4$/;
 
-function requestedPixelWidth(width) {
+function requestedPixelWidth(width: unknown) {
   const pixelWidth = Number(width);
   return Number.isFinite(pixelWidth) && pixelWidth > 0
     ? Math.floor(pixelWidth)
     : undefined;
 }
 
-export async function getStaticPaths() {
+type Dimensions = { width: number; height: number };
+
+// Attributes markdown-to-jsx passes for an element (HTML attributes become strings).
+type MarkdownAttributes = { [attribute: string]: string | undefined };
+
+type PostProps = {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  outdated: boolean;
+  image: string | null;
+  source: string;
+  imageMetadata: Record<string, Dimensions>;
+  videoMetadata: Record<string, Dimensions>;
+  prevPost: PostLink | null;
+  nextPost: PostLink | null;
+};
+
+export const getStaticPaths: GetStaticPaths = async () => {
   const paths = getAllPostIds();
   return {
     paths,
     fallback: false,
   };
-}
+};
 
-export async function getStaticProps({ params }) {
-  const postData = await getPostData(params.id);
+export const getStaticProps: GetStaticProps<PostProps, { id: string }> = async ({ params }) => {
+  const id = params!.id;
+  const { content, ...postData } = getPostData(id);
 
-  const postImages = path.join(process.cwd(), "public", "posts", params.id);
-  const imageMetadata = {};
-  const videoMetadata = {};
+  const postImages = path.join(process.cwd(), "public", "posts", id);
+  const imageMetadata: Record<string, Dimensions> = {};
+  const videoMetadata: Record<string, Dimensions> = {};
 
-  const getVideoDimensions = async (filePath): Promise<{ width: number, height: number }> => {
+  const getVideoDimensions = async (filePath: string): Promise<Dimensions> => {
     return new Promise((resolve, reject) => {
       const mp4boxFile = mp4box.createFile();
       fs.readFile(filePath, (err, data) => {
         if (err) { throw err };
-        const buf = new Uint8Array(data).buffer
-        // @ts-ignore
+        const buf = new Uint8Array(data).buffer as ArrayBuffer & { fileStart: number }
         buf.fileStart = 0
 
         mp4boxFile.onError = reject;
@@ -74,51 +86,30 @@ export async function getStaticProps({ params }) {
     files
       .filter(fp => !fp.match(isVideo))
       .forEach((image) => {
-        imageMetadata[image] = { ...imageSize(path.join(postImages, image)) };
+        const { width, height } = imageSize(path.join(postImages, image));
+        imageMetadata[image] = { width: width!, height: height! };
       });
 
     for (const fp of files.filter(fp => fp.match(isVideo))) {
-      videoMetadata[fp] = { ...(await getVideoDimensions(path.join(postImages, fp))) }
+      videoMetadata[fp] = await getVideoDimensions(path.join(postImages, fp));
     }
   }
 
-  let prevPost = null;
-  let nextPost = null;
-  const nextAndPrevPosts = getNextAndPrevPosts(params.id);
-  // @ts-ignore
-  if (nextAndPrevPosts.previous !== null) {
-    // @ts-ignore
-    prevPost = {
-      // @ts-ignore
-      id: nextAndPrevPosts.previous,
-      // @ts-ignore
-      ...getPostData(nextAndPrevPosts.previous),
-    };
-  }
-  // @ts-ignore
-  if (nextAndPrevPosts.next !== null) {
-    // @ts-ignore
-    nextPost = {
-      // @ts-ignore
-      id: nextAndPrevPosts.next,
-      // @ts-ignore
-      ...getPostData(nextAndPrevPosts.next),
-    };
-  }
+  // Only the id and title are needed for the prev/next links.
+  const { previous: prevPost, next: nextPost } = getNextAndPrevPosts(id);
 
   return {
     props: {
-      // @ts-ignore
-      id: params.id,
-      source: postData.content,
+      ...postData,
+      id,
+      source: content,
       imageMetadata,
       videoMetadata,
-      ...postData,
       prevPost,
       nextPost,
     },
   };
-}
+};
 
 export default function Post({
   id,
@@ -132,8 +123,8 @@ export default function Post({
   source,
   prevPost,
   nextPost,
-}) {
-  const seo = { title, description, image };
+}: PostProps) {
+  const seo = { title, description, image, publishedTime: date };
 
   return (
     <Layout {...seo}>
@@ -149,8 +140,9 @@ export default function Post({
         </aside> : null}
         <Markdown
           options={{
-            createElement(type, props, children) {
-              if (type === "img") {
+            createElement(type, rawProps, children) {
+              const props = rawProps as MarkdownAttributes;
+              if (type === "img" && props.src) {
                 if (props.src.match(isVideo)) {
                   const naturalWidth = videoMetadata[props.src].width;
                   const requestedWidth = requestedPixelWidth(props.width);
@@ -166,74 +158,29 @@ export default function Post({
                     <source src={`/posts/${id}/${props.src}`} type="video/mp4"></source>
                   </video>
                 }
+                const { key, ...imageProps } = props;
                 return (
                   <SpacedImage
-                    {...props} // @ts-ignore
-                    src={`/posts/${id}/${props.src}`} // @ts-ignore
-                    originalHeight={imageMetadata[props.src].height} // @ts-ignore
+                    key={key}
+                    {...imageProps}
+                    alt={props.alt as string}
+                    src={`/posts/${id}/${props.src}`}
+                    originalHeight={imageMetadata[props.src].height}
                     originalWidth={imageMetadata[props.src].width}
                     quality={100}
                     priority={true}
                   />
-                ); // @ts-ignore
-              } else if (type === "code" && props.className) { // @ts-ignore 
+                );
+              } else if (type === "code" && props.className) {
                 const language = props.className.replace("lang-", "");
-                return <Code children={children} language={language} />;
-              } else if (type === "div" && props.className === "mazes") {
-                if (props.id === 'randomDFS') {
-                  return RandomDFS()
-                } else if (props.id === 'introMaze') {
-                  return IntroMaze()
-                } else if (props.id === 'aldousBroder') {
-                  return AldousBroder()
-                } else if (props.id === 'wilsonsAlgorithm') {
-                  return WilsonsAlgorithm()
-                } else if (props.id === 'treeDiameter') {
-                  return TreeDiameter()
+                return <Code language={language as Language}>{children as unknown as string}</Code>;
+              } else if (type === "div") {
+                const visual = renderVisual(props);
+                if (visual) {
+                  return visual;
                 }
-              } else if (type === "div" && props.className === "icepath") {
-                if (props.id === 'fibonacci') {
-                  return Fibonacci()
-                } else if (props.id === 'helloWorld') {
-                  return HelloWorld()
-                } else if (props.id === 'ladder') {
-                  return Ladder()
-                }
-              } else if (type === "div" && props.className === "bitboards") {
-                if (props.id === 'whitePawnAttacks') {
-                  return WhitePawnAttacks()
-                } else if (props.id === 'knightAttack') {
-                  return KnightAttack()
-                }
-              } else if (type === "div" && props.className === "forth") {
-                if (props.id === 'tokenizer') {
-                  return <Tokenizer />
-                } else if (props.id === 'compiler') {
-                  return <Compiler />
-                } else if (props.id === 'vm') {
-                  return <VM />
-                }
-              } else if (type === "div" && props.className === "pips") {
-                const text = props.text ? <p>{props.text}</p> : null;
-                if (props.id === 'easy') {
-                  return <Easy16thOct25Solver showCanvas={props.canvas} withOptimizations={props.withOptimizations}>{text}</Easy16thOct25Solver>
-                } else if (props.id === 'medium') {
-                  return <Medium14thOct25Solver showCanvas={props.canvas} withOptimizations={props.withOptimizations}>{text}</Medium14thOct25Solver>
-                } else if (props.id === 'hard') {
-                  return <Hard16thOct25Solver showCanvas={props.canvas} withOptimizations={props.withOptimizations}>{text}</Hard16thOct25Solver>
-                }
-              } else if (type === "div" && props.className === "sokoban") {
-                return <SokobanVisual key={props.id} id={props.id} />
-              } else if (type === "div" && props.className === "surf") {
-                return <SurfVisual key={props.id} id={props.id} caption={props.caption} />
-              } else if (type === "div" && props.className === "chess") {
-                return <ChessVisual key={props.id} id={props.id} caption={props.caption} />
-              } else if (type === "div" && props.className === "tsp") {
-                return <TspVisual key={props.id} id={props.id} caption={props.caption} />
-              } else if (type === "div" && props.className === "astigmo") {
-                return <AstigmoVisual key={props.id} id={props.id} caption={props.caption} />
               }
-              return React.createElement(type, props, children);
+              return React.createElement(type, rawProps, children);
             },
           }}
         >
@@ -245,12 +192,12 @@ export default function Post({
       <div className="other-posts">
         {prevPost ? (
           <div className="other-posts-link prev">
-            <Link href={`/${prevPost.id}`} legacyBehavior>{`← ${prevPost.title}`}</Link>
+            <Link href={`/${prevPost.id}`}>{`← ${prevPost.title}`}</Link>
           </div>
         ) : null}
         {nextPost ? (
           <div className="other-posts-link next">
-            <Link href={`/${nextPost.id}`} legacyBehavior>{`${nextPost.title} →`}</Link>
+            <Link href={`/${nextPost.id}`}>{`${nextPost.title} →`}</Link>
           </div>
         ) : null}
       </div>

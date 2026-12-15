@@ -1,15 +1,15 @@
-import { getAllTags, getSortedPostsData } from "../lib/posts";
+import { getSortedPostsData, PostMeta } from "../lib/posts";
 import Layout from "../components/layout";
 import PostList from "../components/postList";
+import { postStars } from "../data/posts";
 
 export function getStaticProps() {
   return {
-    props: { tags: getAllTags(), posts: getSortedPostsData() },
+    props: { posts: getSortedPostsData() },
   };
 }
 
-// TODO: delete all tags code
-export default function Articles({ tags, posts }) {
+export default function Articles({ posts }: { posts: PostMeta[] }) {
   const title = `Articles`;
   return (
     <Layout title={title} description="A list of every article I've written.">
@@ -18,7 +18,16 @@ export default function Articles({ tags, posts }) {
         <p className="articles-intro">Here's a chronological list of all the posts on this website.
           A star (<span className="star">*</span>) means that I thought the post was pretty neat (or, that a lot of other people thought it was pretty neat).
         </p>
-        <PostList posts={posts} showYears={true} />
+        <PostList
+          entries={posts.map((post) => ({
+            href: `/${post.id}`,
+            title: post.title,
+            description: post.description,
+            date: post.date,
+            starred: postStars.includes(post.id),
+          }))}
+          showYears={true}
+        />
       </main>
       <style jsx>{`
         .articles-intro {

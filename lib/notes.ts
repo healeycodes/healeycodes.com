@@ -17,8 +17,7 @@ export function getAllNotes(): Note[] {
         const id = parseInt(fileName.split('.md')[0], 10)
 
         // Some very light validation
-        // @ts-ignore
-        if (new Date(id) == 'Invalid Date') {
+        if (Number.isNaN(new Date(id).getTime())) {
             throw `${id} isn't a valid date!`
         }
 

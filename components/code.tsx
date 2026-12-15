@@ -1,7 +1,7 @@
 // Include additional languages here
 // --
 import Prism from "prism-react-renderer/prism";
-(typeof global !== "undefined" ? global : window).Prism = Prism;
+globalThis.Prism = Prism;
 require("prismjs/components/prism-rust")
 require("prismjs/components/prism-lua")
 require("prismjs/components/prism-lisp")
@@ -22,7 +22,7 @@ interface CodeOptions {
   highlightLines?: number[];
 }
 
-export default function Code({ children, language, options = { showLineNumbers: false, highlightLines: [] } }: { children: any, language: Language, options?: CodeOptions }) {
+export default function Code({ children, language, options = { showLineNumbers: false, highlightLines: [] } }: { children: string, language: Language, options?: CodeOptions }) {
   return (
     <div className="code">
       <Highlight
@@ -34,17 +34,19 @@ export default function Code({ children, language, options = { showLineNumbers: 
         {({ className, style, tokens, getLineProps, getTokenProps }) => (
           <div className={className} style={style}>
             {tokens.map((line, i) => {
-              const lineProps = getLineProps({ line, key: i });
+              // `key` must be passed directly in React 19, not spread.
+              const { key: _lineKey, ...lineProps } = getLineProps({ line, key: i });
               return (
-                <div 
-                  key={i} 
+                <div
+                  key={i}
                   {...lineProps}
                   className={`${lineProps.className} code-line ${options.highlightLines?.includes(i) ? 'highlighted' : ''}`}
                 >
                   {options.showLineNumbers && <span style={{ color: "var(--light-text)", paddingRight: 15 }}>{i + 1}</span>}
-                  {line.map((token, key) => (
-                    <span key={key} {...getTokenProps({ token, key })} />
-                  ))}
+                  {line.map((token, key) => {
+                    const { key: _tokenKey, ...tokenProps } = getTokenProps({ token, key });
+                    return <span key={key} {...tokenProps} />;
+                  })}
                 </div>
               );
             })}

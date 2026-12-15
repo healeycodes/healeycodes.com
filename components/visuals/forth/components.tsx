@@ -8,7 +8,7 @@ const terminalStyles = `
         --dim: #9ca3af;
         background: var(--bg);
         color: var(--fg);
-        font-family: "IBM Plex Mono", monospace;
+        font-family: var(--font-mono), monospace;
         font-size: 14px;
         line-height: 1.25;
         padding: 12px 14px;
@@ -263,7 +263,7 @@ async function compile(tokens: Token[], callback: (highlight: { tokenIdxStart: n
     const wordTable: { [key: string]: number } = {};
     const variableTable: { [key: string]: number } = {};
     let currentWordSkipOp: Bytecode | null = null;
-    let loopStart: number[] = [];
+    const loopStart: number[] = [];
 
     let index = 0;
     while (index < tokens.length) {
@@ -604,7 +604,7 @@ function renderTokenizer(highlight: { start: number, end: number }, tokens: Toke
         const commentClass = inComment ? ' comment' : '';
         const classes = `ch${highlightClass}${commentClass}`;
 
-        let inlineStyle: CSSProperties = {
+        const inlineStyle: CSSProperties = {
             display: 'inline-block',
             width: '1ch'
         };
@@ -1064,7 +1064,7 @@ function renderVM(highlightIP: number, bytecode: Bytecode[], dataStack: number[]
 }
 
 // When this file is ran with `bun` this outputs the 10th Fibonacci number (55)
-if ('Bun' in globalThis && globalThis.Bun.main.includes('forth')) {
+if (globalThis.Bun?.main.includes('forth')) {
     tokenize(fib10, async (_, __) => { /* no-op */ })
         .then(tokens => {
             compile(tokens, async (_, __) => { /* no-op */ })

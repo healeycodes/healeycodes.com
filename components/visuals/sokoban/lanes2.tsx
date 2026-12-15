@@ -5,7 +5,7 @@ import { Level, parse, reach, replay, xy } from './engine';
 import { CLUSTER_CELLS, CLUSTER_LEVEL, CLUSTER_OTHERS, CLUSTER_PATHS, CLUSTER_SIDE } from './data.lanes2';
 import { Board, C, Figure, fit, useLoop, useOnScreen, useWidth } from './ui';
 
-const MONO = "'IBM Plex Mono', monospace";
+const MONO = "var(--font-mono), monospace";
 
 // floor squares (the player could stand there, ignoring boxes) in reading order
 const floorOf = (level: Level) => {

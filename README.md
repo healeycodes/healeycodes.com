@@ -21,10 +21,12 @@ Most configuration is handled via `siteConfig.json`
 
 ## Tests
 
-See `.github\workflows\e2e.yml` for more.
+See `.github/workflows/` for more. CI runs lint, type-check, build, and the e2e tests.
 
 ```
 npm i
+npm run lint
+npm run typecheck
 npx playwright install
 npm run test:e2e
 ```

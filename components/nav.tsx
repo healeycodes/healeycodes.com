@@ -7,16 +7,16 @@ export default function Nav() {
     <nav>
       <ul>
         <li>
-          <Link href="/" legacyBehavior>{siteConfig.AUTHOR_NAME}</Link>
+          <Link href="/">{siteConfig.AUTHOR_NAME}</Link>
         </li>
         <li>
-          <Link href="/articles" legacyBehavior>Articles</Link>
+          <Link href="/articles">Articles</Link>
         </li>
         <li>
-          <Link href="/projects" legacyBehavior>Projects</Link>
+          <Link href="/projects">Projects</Link>
         </li>
         <li>
-          <Link href="/notes" legacyBehavior>Notes</Link>
+          <Link href="/notes">Notes</Link>
         </li>
         <li>
           <a
@@ -28,10 +28,10 @@ export default function Nav() {
         </li>
         <li>
           <a
-            href={`https://twitter.com/${siteConfig.AUTHOR_TWITTER}`}
+            href={`https://x.com/${siteConfig.AUTHOR_TWITTER}`}
             target="_blank"
           >
-            Twitter
+            X
           </a>
         </li>
         <li>

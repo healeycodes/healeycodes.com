@@ -372,7 +372,7 @@ function buildRegions(cells: Coord[], regions: Region[]) {
                 .filter((v): v is Pip => v !== null);
 
             if (r.kind === 'sum') {
-                const sum = vals.reduce((a, b) => a + b, 0);
+                const sum = vals.reduce<number>((a, b) => a + b, 0);
 
                 // Prune if partial sum already exceeds target
                 if (sum > r.target) return false;
@@ -434,7 +434,7 @@ async function solve(
 
         // Collect all empty neighbors
         const pairs: [number, number][] = [];
-        for (let j of neighbors[i]) {
+        for (const j of neighbors[i]) {
             if (board[j] === null) {
                 pairs.push([i, j]);
             }
@@ -524,9 +524,9 @@ async function solve(
         // Get all available spare pips from remaining dominoes
         const sparePips: Pip[] = [];
         for (const t in remaining) {
-            if (remaining[t] > 0) {
+            if (remaining[t as DominoType] > 0) {
                 const [a, b] = t.split('|').map(Number) as [Pip, Pip];
-                for (let count = 0; count < remaining[t]; count++) {
+                for (let count = 0; count < remaining[t as DominoType]; count++) {
                     sparePips.push(a, b);
                 }
             }
@@ -559,12 +559,12 @@ async function solve(
                 const uniqueAvailable = new Set(sparePips.filter(p => !placedVals.includes(p)));
                 if (uniqueAvailable.size < emptyCells) return false;
             } else if (region.kind === 'sum') {
-                const currentSum = placedVals.reduce((a, b) => a + b, 0);
+                const currentSum = placedVals.reduce<number>((a, b) => a + b, 0);
                 const needed = region.target - currentSum;
                 // Check if we can make the needed sum with available pips
                 const sorted = sparePips.slice().sort((a, b) => a - b);
-                const minSum = sorted.slice(0, emptyCells).reduce((a, b) => a + b, 0);
-                const maxSum = sorted.slice(-emptyCells).reduce((a, b) => a + b, 0);
+                const minSum = sorted.slice(0, emptyCells).reduce<number>((a, b) => a + b, 0);
+                const maxSum = sorted.slice(-emptyCells).reduce<number>((a, b) => a + b, 0);
                 if (needed < minSum || needed > maxSum) return false;
             } else if (region.kind === 'less') {
                 // Need enough pips that are < target
@@ -600,7 +600,7 @@ async function solve(
 
         // Try each possible pair
         for (const [i, j] of pairs) {
-            for (const t in remaining) if (remaining[t] > 0) {
+            for (const t in remaining) if (remaining[t as DominoType] > 0) {
                 const [a, b] = t.split('|').map(Number) as [Pip, Pip];
                 // Orientation 1
                 const savedParentId1 = currentParentId;
@@ -1130,7 +1130,7 @@ function renderPips(
                     // Build region styling
                     const regionStyle: React.CSSProperties = {};
                     const regionClasses: string[] = [];
-                    let regionOverlay: JSX.Element | null = null;
+                    let regionOverlay: React.JSX.Element | null = null;
 
                     if (cellRegion && regionBorders) {
                         regionStyle.position = 'relative';
@@ -1649,6 +1649,6 @@ async function test() {
     console.log("All tests passed")
 }
 
-if ('Bun' in globalThis && globalThis.Bun.main.includes('pips')) {
+if (globalThis.Bun?.main.includes('pips')) {
     test()
 }

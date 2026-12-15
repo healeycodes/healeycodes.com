@@ -335,7 +335,7 @@ export function LaneSchematic() {
                     const meets = l.id === 'novelty' || l.id === 'reverse';
                     return (
                         <g key={l.id}>
-                            <text x={0} y={y + 15} fontSize={12} fill={C.ink} style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+                            <text x={0} y={y + 15} fontSize={12} fill={C.ink} style={{ fontFamily: "var(--font-mono), monospace" }}>
                                 {l.id}
                             </text>
                             <text x={narrow ? x0 : 70} y={y + (narrow ? 30 : 15)} fontSize={narrow ? 10.5 : 11.5} fill={C.muted} stroke="#fff" strokeWidth={3} paintOrder="stroke">

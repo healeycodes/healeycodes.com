@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Date_ from "./date";
-import { postStars } from '../data/posts'
 import siteConfig from '../siteConfig.json'
 import { ReactElement } from "react";
 
@@ -25,27 +24,40 @@ const PostStar = <>
 `}</style>
 </>
 
-export default function PostList({ posts, showYears = false }) {
-  const years: Record<number, any> = {};
-  posts.forEach(post => {
-    const postDate = new Date(post.date);
-    if (years[postDate.getFullYear()]) {
-      years[postDate.getFullYear()].push(post)
+export type PostListEntry = {
+  href: string,
+  title: string,
+  description: string,
+  date: string,
+  starred?: boolean,
+  // Off-site links open in a new tab and are marked with an icon.
+  external?: boolean,
+  // Show the description like a quote (it's someone else's text, e.g. a changelog summary).
+  quote?: boolean,
+}
+
+export default function PostList({ entries, showYears = false }: { entries: PostListEntry[], showYears?: boolean }) {
+  const years: Record<number, PostListEntry[]> = {};
+  entries.forEach(entry => {
+    const entryDate = new Date(entry.date);
+    if (years[entryDate.getFullYear()]) {
+      years[entryDate.getFullYear()].push(entry)
     } else {
-      years[postDate.getFullYear()] = [post]
+      years[entryDate.getFullYear()] = [entry]
     }
   });
 
   if (showYears) {
     const ret: ReactElement[] = []
     Object.keys(years)
-      .sort((a, z) => parseInt(z) - parseInt(a))
+      .map(Number)
+      .sort((a, z) => z - a)
       .forEach((year, i) => {
         if (i !== 0) {
           ret.push(<h2 key={year}>{year}</h2>)
         }
-        years[year].forEach(post => {
-          ret.push(Post(post, postStars.includes(post.id)))
+        years[year].forEach(entry => {
+          ret.push(<PostListItem key={entry.href} {...entry} />)
         })
       })
     return <div>{ret}</div>
@@ -53,18 +65,43 @@ export default function PostList({ posts, showYears = false }) {
 
   return (
     <div>
-      {posts.map(post => Post(post, false))}
+      {entries.map(entry => <PostListItem key={entry.href} {...entry} starred={false} />)}
     </div>
   );
 }
 
-function Post({ id, description, date, title, tags }, withStar: boolean) {
-  return <div key={id}>
+const ExternalIcon = <>
+  <svg className="external-icon" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+    <path d="M3 1.5h5.5V7M8.5 1.5 1.5 8.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+  <style jsx>{`
+    .external-icon {
+      margin-left: 5px;
+      vertical-align: 0.05em;
+    }
+  `}</style>
+</>
+
+function PostListItem({ href, title, description, date, starred = false, external = false, quote = false }: PostListEntry) {
+  return <div>
     <div className="post">
-      <Link href={`/${id}`} legacyBehavior>
-        <a>{withStar ? PostStar : null} {title}</a>
-      </Link>
-      <p className="post-desc">{description}</p>
+      {external ? (
+        <a href={href} target="_blank">
+          {title}{ExternalIcon}
+        </a>
+      ) : (
+        <Link href={href}>
+          {starred ? PostStar : null} {title}
+        </Link>
+      )}
+      {quote ? (
+        // Uses the site's global blockquote styling, with tighter spacing.
+        <blockquote className="post-quote">
+          <p>{description}</p>
+        </blockquote>
+      ) : (
+        <p className="post-desc">{description}</p>
+      )}
       <p className="post-date">
         <Date_ dateString={date} />
       </p>
@@ -80,6 +117,14 @@ function Post({ id, description, date, title, tags }, withStar: boolean) {
         .post-date {
           margin-top: 0px;
           color: var(--light-text);
+        }
+        .post-quote {
+          margin-top: 8px;
+          margin-bottom: 8px;
+        }
+        .post-quote > p {
+          margin-top: 0px;
+          margin-bottom: 0px;
         }
       `}</style>
   </div>

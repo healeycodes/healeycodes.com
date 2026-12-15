@@ -1,6 +1,7 @@
 import Markdown from "markdown-to-jsx";
 import React from "react";
 import Code from "../components/code";
+import type { Language } from "prism-react-renderer";
 import Layout from "../components/layout";
 import { getAllNotes, Note } from "../lib/notes";
 
@@ -32,9 +33,10 @@ export default function Notes({ notes }: { notes: Note[] }) {
                             <Markdown
                                 options={{
                                     createElement(type, props, children) {
-                                        if (type === "code" && props.className) {
-                                            const language = props.className.replace("lang-", "");
-                                            return <Code children={children} language={language} />;
+                                        const { className } = props as { className?: string };
+                                        if (type === "code" && className) {
+                                            const language = className.replace("lang-", "");
+                                            return <Code language={language as Language}>{children as unknown as string}</Code>;
                                         }
                                         return React.createElement(type, props, children);
                                     },

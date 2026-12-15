@@ -1,11 +1,38 @@
 import siteConfig from "../siteConfig.json";
 
 import Head from "next/head";
+import { useRouter } from "next/router";
+import type { ReactNode } from "react";
 
 import Nav from "./nav";
 import codeTheme from "./codeTheme";
 
-export default function Layout({ children, title, description, image = null }) {
+type LayoutProps = {
+  children: ReactNode;
+  title: string;
+  // Title for social cards (og:title / twitter:title). Defaults to `title`.
+  socialTitle?: string;
+  description: string;
+  image?: string | null;
+  // Set for posts so they're shared as articles rather than as a website.
+  publishedTime?: string;
+  // Pages that shouldn't claim a canonical URL (e.g. the 404 page).
+  noCanonical?: boolean;
+};
+
+export default function Layout({
+  children,
+  title,
+  socialTitle = title,
+  description,
+  image = null,
+  publishedTime,
+  noCanonical = false,
+}: LayoutProps) {
+  const { asPath } = useRouter();
+  const pathname = asPath.split(/[?#]/)[0];
+  const canonicalUrl = `${siteConfig.SITE_URL}${pathname}`;
+
   return (
     <div className="container">
       <Head>
@@ -23,23 +50,26 @@ export default function Layout({ children, title, description, image = null }) {
 
         <meta charSet="UTF-8" />
 
-        <meta property="og:title" content={title} />
+        <meta property="og:title" content={socialTitle} />
         <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
+        {noCanonical ? null : <link rel="canonical" href={canonicalUrl} />}
+        {noCanonical ? null : <meta property="og:url" content={canonicalUrl} />}
+        <meta property="og:type" content={publishedTime ? "article" : "website"} />
+        {publishedTime ? <meta property="article:published_time" content={publishedTime} /> : null}
         {image ? <meta property="og:image" content={`${siteConfig.SITE_URL}${image}`} /> : null}
 
-        <meta property="twitter:card" content={image ? "summary_large_image" : "summary"} />
-        {image ? <meta property="twitter:image" content={`${siteConfig.SITE_URL}${image}`} /> : null}
+        <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
+        {image ? <meta name="twitter:image" content={`${siteConfig.SITE_URL}${image}`} /> : null}
         <meta
-          property="twitter:site"
+          name="twitter:site"
           content={`@${siteConfig.AUTHOR_TWITTER}`}
         />
         <meta
-          property="twitter:creator"
+          name="twitter:creator"
           content={`@${siteConfig.AUTHOR_TWITTER}`}
         />
-        <meta property="twitter:title" content={title} />
-        <meta property="twitter:description" content={description} />
+        <meta name="twitter:title" content={socialTitle} />
+        <meta name="twitter:description" content={description} />
 
         <meta name="viewport" content="initial-scale=1.0, width=device-width" />
       </Head>
@@ -63,7 +93,7 @@ export default function Layout({ children, title, description, image = null }) {
         body {
           padding: 0;
           margin: 0;
-          font-family: "Inter", sans-serif;
+          font-family: var(--font-sans), sans-serif;
           font-size: 16px;
           letter-spacing: -0.01em;
         }
@@ -120,7 +150,7 @@ export default function Layout({ children, title, description, image = null }) {
 
         pre,
         code {
-          font-family: "IBM Plex Mono", monospace;
+          font-family: var(--font-mono), monospace;
           font-size: 14px;
           border-radius: 0.4em;
         }
