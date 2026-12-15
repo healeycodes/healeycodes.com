@@ -71,7 +71,7 @@ export default function Home({ postCount, description, words }: { postCount: num
           </p>
           <h2>Before Agents</h2>
           <p>
-            Before the AI/LLM/agent evolution, my ability (like everyone's) was far more constrained! So these projects are a little smaller in scope. They are a mixture of exploration and trying to build a deep understanding of software/systems/algorithms.
+            Before the AI/LLM/agent evolution, my ability (like everyone's) was far more constrained! So these projects are a little smaller in scope. They are a mixture of exploration and trying to build a deep understanding of software, systems, and algorithms.
           </p>
           <p>
             I wrote about how SIMD can make some programs <Link href="/counting-words-at-simd-speed">orders of magnitude quicker</Link>, and <Link href="/what-makes-llm-tokenization-slow">what makes LLM tokenization slow</Link>.
