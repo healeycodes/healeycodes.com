@@ -1,128 +1,137 @@
-[
-  {
-    "title": "Blocking malicious npm packages before and during installation",
-    "link": "https://vercel.com/changelog/blocking-malicious-npm-packages-before-and-during-installation",
-    "date": "2026-11-02",
-    "description": "Vercel now checks for blocked npm package versions before and during installation, helping prevent malicious install scripts from running in new builds."
-  },
-  {
-    "title": "Faster pnpm installs",
-    "link": "https://vercel.com/changelog/faster-pnpm-installs",
-    "date": "2026-10-26",
-    "description": "pnpm installs on Vercel are now faster, with 14% lower average install times observed on Pro deployments with restored build cache."
-  },
-  {
-    "title": "Repository checkout and Git LFS downloads are now faster",
-    "link": "https://vercel.com/changelog/repository-checkout-and-git-lfs-downloads-are-now-faster",
-    "date": "2026-10-13",
-    "description": "Vercel checks out repositories and downloads Git LFS files faster to get your project ready for the build. No repository or build configuration changes needed."
-  },
-  {
-    "title": "Sub-second artifact deployments are now supported in Vercel CLI",
-    "link": "https://vercel.com/changelog/sub-second-artifact-deployments-are-now-supported-in-vercel-cli",
-    "date": "2026-09-17",
-    "description": "Use the Vercel CLI to deploy static artifacts under one second. When Vercel detects a valid static artifact, it skips the build step and returns a live URL instantly."
-  },
-  {
-    "title": "Deployments are now up to 7 seconds faster",
-    "link": "https://vercel.com/changelog/deployments-are-now-up-to-7-seconds-faster",
-    "date": "2026-07-30",
-    "description": "Deployments on Vercel are now up to 7 seconds faster end to end. We removed up to 5 seconds of fixed platform overhead from every build, and the latest Vercel CLI saves up to 2 more."
-  },
-  {
-    "title": "Build logs now redact Sensitive Environment Variable values",
-    "link": "https://vercel.com/changelog/build-logs-now-redact-sensitive-environment-variable-values",
-    "date": "2026-07-09",
-    "description": "Vercel now redacts Sensitive Environment Variable values 32 characters or longer from build logs, replacing them with [REDACTED]."
-  },
-  {
-    "title": "Deployment step now 15% faster",
-    "link": "https://vercel.com/changelog/deployment-step-now-15-percent-faster",
-    "date": "2026-03-06",
-    "description": "Deploy step performance improved. Average deploy times are 1.2s faster and larger deployments are 3.7s faster."
-  },
-  {
-    "title": "Faster deploys with improved function caching",
-    "link": "https://vercel.com/changelog/faster-deploys-with-improved-function-caching",
-    "date": "2026-01-23",
-    "description": "Functions are now cached more effectively during deployment, saving 400ms-5s per build. Python, Go, Ruby, Rust, and standalone functions benefit most."
-  },
-  {
-    "title": "Reduced build times for large projects",
-    "link": "https://vercel.com/changelog/reduced-build-times-for-large-projects",
-    "date": "2026-01-14",
-    "description": "We've shipped optimizations that reduce build overhead, particularly for projects with many input files, large node_modules, or extensive build outputs."
-  },
-  {
-    "title": "Deploy steps are now up to 21% faster",
-    "link": "https://vercel.com/changelog/deploy-steps-are-now-up-to-21-faster",
-    "date": "2025-12-02",
-    "description": "Deploy steps for projects with Functions are now up to 21% faster—nearly 2 seconds faster on average. No changes required."
-  },
-  {
-    "title": "Faster builds with Turbo build machines",
-    "link": "https://vercel.com/changelog/turbo-build-machines",
-    "date": "2025-10-22",
-    "description": "Turbo build machines are now available for all paid plans. With 30 CPUs and 60 GB memory they are our fastest yet, ideal for Turbopack builds and large monorepos."
-  },
-  {
-    "title": "45% faster build initialization",
-    "link": "https://vercel.com/changelog/45-percent-faster-build-initialization",
-    "date": "2025-05-15",
-    "description": "Customers on all plans can now benefit from faster build cache restoration times. We've made architectural improvements to builds to help customers build faster."
-  },
-  {
-    "title": "Faster builds now available with compute upgrades on paid plans",
-    "link": "https://vercel.com/changelog/faster-builds-now-available-with-compute-upgrades-on-paid-plans",
-    "date": "2025-05-07",
-    "description": "Enhanced Builds can now be enabled on demand per project for Pro and Enterprise teams. These builds offer double the compute. Customers already using Enhanced Builds are seeing, with no action required, up to 25% reductions in build times."
-  },
-  {
-    "title": "Enhanced Builds now have double the compute",
-    "link": "https://vercel.com/changelog/enhanced-builds-now-have-double-the-compute",
-    "date": "2025-04-17",
-    "description": "Enterprise customers using Enhanced Build Machines now benefit from 8 of our faster CPUs. This upgrade is available today and has delivered an average 20 percent improvement in build performance across high-volume projects."
-  },
-  {
-    "title": "Faster deploy times for large builds",
-    "link": "https://vercel.com/changelog/faster-deploy-times-for-large-builds",
-    "date": "2025-02-06",
-    "description": "The deploy step has been optimized, reducing build times by 2.8 seconds at P99, 760ms at P75, and 410ms on average. Builds with 100+ functions are more than 50 seconds faster."
-  },
-  {
-    "title": "Enterprise teams can now ship faster without build queues",
-    "link": "https://vercel.com/changelog/enterprise-teams-can-now-ship-faster-without-build-queues",
-    "date": "2025-01-31",
-    "description": "For faster processing of critical builds and projects, Enterprise Builds no longer have queues by default"
-  },
-  {
-    "title": "Track build metrics and resource consumption with Observability",
-    "link": "https://vercel.com/changelog/track-build-metrics-and-resource-consumption-with-observability",
-    "date": "2024-11-07",
-    "description": "Users in the limited beta of Observability can now get additional metrics related to builds, including: Build time, Memory and disk usage, and Build steps"
-  },
-  {
-    "title": "Faster build times with optimized uploads",
-    "link": "https://vercel.com/changelog/faster-build-times-with-optimized-uploads",
-    "date": "2024-04-30",
-    "description": "We've optimized our build process to reduce upload times by 15% on average for all customers. For customers with large builds (10,000 outputs or more), upload times have decreased by 50%."
-  },
-  {
-    "title": "Improved build compute performance for Enterprise customers",
-    "link": "https://vercel.com/changelog/improved-build-compute-performance-for-enterprise-customers",
-    "date": "2023-12-12",
-    "description": "Enterprise customers now have faster build compute infrastructure by default. Builds are now 15% faster than Pro by median, and 7% faster than the previous Enterprise build infrastructure."
-  },
-  {
-    "title": "Detailed deployment summaries",
-    "link": "https://vercel.com/changelog/detailed-deployment-summaries",
-    "date": "2023-04-25",
-    "description": "Deployment summaries now have more detailed views of the infrastructure primitives provisioned by Vercel at build time."
-  },
-  {
-    "title": "Faster builds for everyone",
-    "link": "https://vercel.com/changelog/faster-builds-for-everyone",
-    "date": "2022-05-12",
-    "description": "All Vercel customers will now experience faster build times, with builds 11 seconds faster on average and up to 105 seconds faster for extra-large projects."
-  }
-]
+{
+  "_comment": "Use the changelog title and its SEO text for title and description. Include the link and publication date (YYYY-MM-DD).",
+  "entries": [
+    {
+      "title": "Vercel blocks more malicious npm packages with OpenSSF reports",
+      "link": "https://vercel.com/changelog/vercel-blocks-more-malicious-npm-packages-with-openssf-reports",
+      "date": "2026-12-15",
+      "description": "Vercel now blocks npm packages listed in the OpenSSF Malicious Packages dataset, with new reports reaching builds within minutes on all plans."
+    },
+    {
+      "title": "Blocking malicious npm packages before and during installation",
+      "link": "https://vercel.com/changelog/blocking-malicious-npm-packages-before-and-during-installation",
+      "date": "2026-11-02",
+      "description": "Vercel now checks for blocked npm package versions before and during installation, helping prevent malicious install scripts from running in new builds."
+    },
+    {
+      "title": "Faster pnpm installs",
+      "link": "https://vercel.com/changelog/faster-pnpm-installs",
+      "date": "2026-10-26",
+      "description": "pnpm installs on Vercel are now faster, with 14% lower average install times observed on Pro deployments with restored build cache."
+    },
+    {
+      "title": "Repository checkout and Git LFS downloads are now faster",
+      "link": "https://vercel.com/changelog/repository-checkout-and-git-lfs-downloads-are-now-faster",
+      "date": "2026-10-13",
+      "description": "Vercel checks out repositories and downloads Git LFS files faster to get your project ready for the build. No repository or build configuration changes needed."
+    },
+    {
+      "title": "Sub-second artifact deployments are now supported in Vercel CLI",
+      "link": "https://vercel.com/changelog/sub-second-artifact-deployments-are-now-supported-in-vercel-cli",
+      "date": "2026-09-17",
+      "description": "Use the Vercel CLI to deploy static artifacts under one second. When Vercel detects a valid static artifact, it skips the build step and returns a live URL instantly."
+    },
+    {
+      "title": "Deployments are now up to 7 seconds faster",
+      "link": "https://vercel.com/changelog/deployments-are-now-up-to-7-seconds-faster",
+      "date": "2026-07-30",
+      "description": "Deployments on Vercel are now up to 7 seconds faster end to end. We removed up to 5 seconds of fixed platform overhead from every build, and the latest Vercel CLI saves up to 2 more."
+    },
+    {
+      "title": "Build logs now redact Sensitive Environment Variable values",
+      "link": "https://vercel.com/changelog/build-logs-now-redact-sensitive-environment-variable-values",
+      "date": "2026-07-09",
+      "description": "Vercel now redacts Sensitive Environment Variable values 32 characters or longer from build logs, replacing them with [REDACTED]."
+    },
+    {
+      "title": "Deployment step now 15% faster",
+      "link": "https://vercel.com/changelog/deployment-step-now-15-percent-faster",
+      "date": "2026-03-06",
+      "description": "Deploy step performance improved. Average deploy times are 1.2s faster and larger deployments are 3.7s faster."
+    },
+    {
+      "title": "Faster deploys with improved function caching",
+      "link": "https://vercel.com/changelog/faster-deploys-with-improved-function-caching",
+      "date": "2026-01-23",
+      "description": "Functions are now cached more effectively during deployment, saving 400ms-5s per build. Python, Go, Ruby, Rust, and standalone functions benefit most."
+    },
+    {
+      "title": "Reduced build times for large projects",
+      "link": "https://vercel.com/changelog/reduced-build-times-for-large-projects",
+      "date": "2026-01-14",
+      "description": "We've shipped optimizations that reduce build overhead, particularly for projects with many input files, large node_modules, or extensive build outputs."
+    },
+    {
+      "title": "Deploy steps are now up to 21% faster",
+      "link": "https://vercel.com/changelog/deploy-steps-are-now-up-to-21-faster",
+      "date": "2025-12-02",
+      "description": "Deploy steps for projects with Functions are now up to 21% faster—nearly 2 seconds faster on average. No changes required."
+    },
+    {
+      "title": "Faster builds with Turbo build machines",
+      "link": "https://vercel.com/changelog/turbo-build-machines",
+      "date": "2025-10-22",
+      "description": "Turbo build machines are now available for all paid plans. With 30 CPUs and 60 GB memory they are our fastest yet, ideal for Turbopack builds and large monorepos."
+    },
+    {
+      "title": "45% faster build initialization",
+      "link": "https://vercel.com/changelog/45-percent-faster-build-initialization",
+      "date": "2025-05-15",
+      "description": "Customers on all plans can now benefit from faster build cache restoration times. We've made architectural improvements to builds to help customers build faster."
+    },
+    {
+      "title": "Faster builds now available with compute upgrades on paid plans",
+      "link": "https://vercel.com/changelog/faster-builds-now-available-with-compute-upgrades-on-paid-plans",
+      "date": "2025-05-07",
+      "description": "Enhanced Builds can now be enabled on demand per project for Pro and Enterprise teams. These builds offer double the compute. Customers already using Enhanced Builds are seeing, with no action required, up to 25% reductions in build times."
+    },
+    {
+      "title": "Enhanced Builds now have double the compute",
+      "link": "https://vercel.com/changelog/enhanced-builds-now-have-double-the-compute",
+      "date": "2025-04-17",
+      "description": "Enterprise customers using Enhanced Build Machines now benefit from 8 of our faster CPUs. This upgrade is available today and has delivered an average 20 percent improvement in build performance across high-volume projects."
+    },
+    {
+      "title": "Faster deploy times for large builds",
+      "link": "https://vercel.com/changelog/faster-deploy-times-for-large-builds",
+      "date": "2025-02-06",
+      "description": "The deploy step has been optimized, reducing build times by 2.8 seconds at P99, 760ms at P75, and 410ms on average. Builds with 100+ functions are more than 50 seconds faster."
+    },
+    {
+      "title": "Enterprise teams can now ship faster without build queues",
+      "link": "https://vercel.com/changelog/enterprise-teams-can-now-ship-faster-without-build-queues",
+      "date": "2025-01-31",
+      "description": "For faster processing of critical builds and projects, Enterprise Builds no longer have queues by default"
+    },
+    {
+      "title": "Track build metrics and resource consumption with Observability",
+      "link": "https://vercel.com/changelog/track-build-metrics-and-resource-consumption-with-observability",
+      "date": "2024-11-07",
+      "description": "Users in the limited beta of Observability can now get additional metrics related to builds, including: Build time, Memory and disk usage, and Build steps"
+    },
+    {
+      "title": "Faster build times with optimized uploads",
+      "link": "https://vercel.com/changelog/faster-build-times-with-optimized-uploads",
+      "date": "2024-04-30",
+      "description": "We've optimized our build process to reduce upload times by 15% on average for all customers. For customers with large builds (10,000 outputs or more), upload times have decreased by 50%."
+    },
+    {
+      "title": "Improved build compute performance for Enterprise customers",
+      "link": "https://vercel.com/changelog/improved-build-compute-performance-for-enterprise-customers",
+      "date": "2023-12-12",
+      "description": "Enterprise customers now have faster build compute infrastructure by default. Builds are now 15% faster than Pro by median, and 7% faster than the previous Enterprise build infrastructure."
+    },
+    {
+      "title": "Detailed deployment summaries",
+      "link": "https://vercel.com/changelog/detailed-deployment-summaries",
+      "date": "2023-04-25",
+      "description": "Deployment summaries now have more detailed views of the infrastructure primitives provisioned by Vercel at build time."
+    },
+    {
+      "title": "Faster builds for everyone",
+      "link": "https://vercel.com/changelog/faster-builds-for-everyone",
+      "date": "2022-05-12",
+      "description": "All Vercel customers will now experience faster build times, with builds 11 seconds faster on average and up to 105 seconds faster for extra-large projects."
+    }
+  ]
+}

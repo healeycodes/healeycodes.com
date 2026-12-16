@@ -54,7 +54,7 @@ export default function Home({ postCount, description, words }: { postCount: num
             News <a href="https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=healeycodes.com%20-queuedle&sort=byPopularity&type=story">25 times</a>.
           </p>
           <p>
-            I've worked as a Member of Technical Staff at Vercel since 2021, mostly on the distributed build pipeline that runs untrusted customer code, as well as the underlying compute platform, website, and CLI. I keep a list of the <Link href="/vercel-changelogs">{vercelChangelogs.length} changelogs</Link> I've been an author on.
+            I've worked as a Member of Technical Staff at Vercel since 2021, mostly on the distributed build pipeline that runs untrusted customer code, as well as the underlying compute platform, website, and CLI. I keep a list of the <Link href="/vercel-changelogs">{vercelChangelogs.entries.length} changelogs</Link> I've been an author on.
           </p>
           <p>
             I really enjoy researching and coming up with interesting questions and answers. I used to strongly identify as a "software engineer" but I'm trying to detach from that label so that I'm not limited by it.
