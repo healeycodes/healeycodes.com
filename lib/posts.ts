@@ -27,7 +27,18 @@ function idFromFileName(fileName: string): string {
   return fileName.replace(/\.md$/, "");
 }
 
+// next.config.ts sends `X-Robots-Tag: noindex` for /*-figs/ (iframed figures),
+// so a post slug ending in -figs would be silently dropped from search.
+function assertNotFigsSlug(id: string) {
+  if (/-figs$/.test(id)) {
+    throw new Error(
+      `posts/${id}.md: post slugs can't end in "-figs" (reserved for noindexed figure folders, see next.config.ts)`,
+    );
+  }
+}
+
 export function getAllPostIds() {
+  getPostFileNames().map(idFromFileName).forEach(assertNotFigsSlug);
   return getPostFileNames().map((fileName) => ({
     params: {
       id: idFromFileName(fileName),
