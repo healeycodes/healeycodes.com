@@ -103,6 +103,9 @@ export const VISUALS: Record<string, Family> = {
   astigmo: {
     Component: dynamic(() => import("./astigmo/components").then((m) => m.AstigmoVisual)),
   },
+  agc: {
+    Component: dynamic(() => import("./agc/components").then((m) => m.AgcVisual)),
+  },
 };
 
 export function renderVisual(props: Record<string, unknown>): React.ReactElement | null {

@@ -1,0 +1,855 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="format-detection" content="telephone=no"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Figure</title>
+<style>/* Visual system tokens for "Running an LLM on the Apollo Guidance Computer". Shared by heroes + figures. */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap");
+:root{
+  /* page */
+  --page:#ffffff; --ink:#22201c; --ink-2:#5b564c; --ink-3:#8f8978; --rule:#d9d3c3;
+  /* paper (flight data file / teleprinter roll) */
+  --paper:#f4eedc; --paper-2:#e9e0c8; --paper-edge:#cfc5a8; --greenbar:#dde7d3; --stamp:#b3372a;
+  /* DSKY electroluminescent display: a soft, slightly blue, DULL green. Never neon. */
+  --el:#74b38d; --el-hot:#a3d1b3; --el-off:#232b26; --el-window:#151a17;
+  /* lamps */
+  --amber:#e6a83a; --amber-off:#6e5c3c; --lampwhite:#f3efe0; --lampwhite-off:#8b887e;
+  /* hardware */
+  --agc-case:#9c8e60;   /* alodined magnesium: dull gold-olive */
+  --agc-case-2:#7f734c; --dsky-grey:#8b8e8f; --dsky-grey-2:#6c7072; --key:#27292b; --key-legend:#ecebe4;
+  --bench:#d8d2c4; --cable:#2b2b2a;
+  /* mission control (MOCR) */
+  --mocr-console:#98a596; --mocr-panel:#7c897e; --crt:#0f1b2c; --crt-ink:#dce8f6;
+  --ind-yellow:#e2b53a; --ind-blue:#3d6fb4; --ind-off:#4a4f4c;
+  /* diagram accents (IBM-manual blue + stamp red; green only ever means "the AGC is computing") */
+  --blue:#1f4e9c; --blue-2:#c9d6ec; --red:var(--stamp);
+  /* figures (kitchen sink): core-rope wires, chart neutrals */
+  --copper:#b0602c; --copper-2:#6e3a22; --core:#3b3a38; --core-2:#6f6d68;
+  --bar:#b9b2a0; --bar-2:#8f8978; --grid:#ece7da;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+
+/* fig.css — reusable figure system for "Running an LLM on the Apollo Guidance Computer".
+   Import after tokens.css:  <link rel="stylesheet" href="../hero/shared/tokens.css"><link rel="stylesheet" href="../kitchensink/fig.css">
+   Rules: white page; column 697px; paper cards only for data/documents; one blue accent; stamp red only for annotation;
+   EL green only for "the AGC is computing". All text in figures is HTML or SVG at >= 11px effective on a 390px phone. */
+
+:root{ --col:697px; --gut:16px; --lbl:11px; --cap:13.5px; --data:12.5px;
+  /* faint paper grain: feTurbulence noise as a tiling background (no images) */
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .27 0 0 0 0 .17 0 0 0 -.4 .25'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  --fibre:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0125 .03' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .33 0 0 0 0 .2 0 0 0 -.22 .14'/%3E%3C/filter%3E%3Crect width='800' height='800' filter='url(%23f)'/%3E%3C/svg%3E"); }
+
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; background:var(--page); color:var(--ink); font:16px/1.55 var(--sans); }
+.col{ max-width:var(--col); margin:0 auto; padding:0 var(--gut); box-sizing:border-box; }
+*,*::before,*::after{ box-sizing:border-box; }
+
+/* ---------- figure frame + caption ---------- */
+.fig{ margin:58px 0 62px; position:relative; }
+.fig-body{ position:relative; }
+.fig figcaption{ margin-top:18px; padding-top:10px; border-top:1px solid var(--rule);
+  font:var(--cap)/1.45 var(--sans); color:var(--ink-2); }
+.fig-n{ font:600 var(--cap)/1 var(--cond); color:var(--ink); margin-right:.45em; letter-spacing:.02em; }
+.fig figcaption .stamp.ph{ font-size:9.5px; padding:3px 5px 2px; border-width:1.5px; margin-left:.55em; vertical-align:baseline; transform:rotate(-1deg); white-space:nowrap; }
+
+/* small engraved-style label: condensed, caps, letter-spaced */
+.lbl{ font:500 var(--lbl)/1.2 var(--cond); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); }
+.lbl.ink{ color:var(--ink); } .lbl.blue{ color:var(--blue); } .lbl.red{ color:var(--stamp); }
+.data{ font:400 var(--data)/1.35 var(--mono); color:var(--ink); font-variant-numeric:tabular-nums; }
+.note{ font:400 12.5px/1.4 var(--sans); color:var(--ink-2); }
+
+/* rubber stamp (annotation, placeholders) */
+.stamp{ display:inline-block; font:600 10.5px/1 var(--cond); letter-spacing:.16em; text-transform:uppercase;
+  color:var(--stamp); border:1.75px solid var(--stamp); border-radius:2px; padding:4px 6px 3px; -webkit-text-stroke:.35px var(--stamp);
+  transform:rotate(-2.5deg); opacity:.97; mix-blend-mode:multiply; background:transparent; filter:url(#stamp-ink); }
+.stamp.corner{ position:absolute; top:-4px; right:0; z-index:2; }
+.stamp.big{ font-size:13px; padding:6px 9px 5px; border-width:2.4px; letter-spacing:.2em; }
+
+/* paper card (flight data file / fanfold) */
+.card{ background:var(--paper); border:1px solid var(--paper-edge); border-radius:2px;
+  box-shadow:0 1px 0 rgba(60,50,30,.06), 0 6px 14px -10px rgba(60,50,30,.35); }
+
+/* chip (token) */
+.chips{ display:flex; flex-wrap:wrap; gap:10px 4px; align-items:flex-start; }
+.chip{ display:inline-flex; flex-direction:column; align-items:center; gap:5px; }
+.chip b{ font:500 15px/1 var(--mono); color:var(--ink); background:var(--paper); border:1px solid var(--paper-edge);
+  padding:7px 6px 6px; border-radius:2px; white-space:pre; min-width:22px; text-align:center; }
+.chip b .sp{ color:var(--ink-3); }
+.chip i{ font:400 11px/1 var(--mono); font-style:normal; color:var(--ink-3); font-variant-numeric:tabular-nums; }
+.chip.hl b{ background:var(--blue-2); border-color:var(--blue); }
+
+/* ---------- THE arrow (defined once) ----------
+   SVG:  stroke var(--ink) 1.25px, round caps, marker #arw (filled 8x7 triangle, refX at tip). Copy the <defs> block.
+   HTML: .arw (horizontal) / .arw.v (vertical) — same weight and head. */
+.arw-line{ stroke:var(--ink); stroke-width:1.25; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.arw-line.blue{ stroke:var(--blue); } .arw-line.dash{ stroke-dasharray:3 3; }
+.arw{ position:relative; display:inline-block; width:28px; height:9px; flex:none; }
+.arw::before{ content:""; position:absolute; left:0; right:7px; top:4px; height:1.25px; background:var(--ink); }
+.arw::after{ content:""; position:absolute; right:0; top:1px; width:8px; height:7px; background:var(--ink);
+  clip-path:polygon(0 0,100% 50%,0 100%); }
+.arw.v{ width:9px; height:24px; }
+.arw.v::before{ left:4px; right:auto; top:0; bottom:7px; width:1.25px; height:auto; }
+.arw.v::after{ left:1px; right:auto; top:auto; bottom:0; width:7px; height:8px; clip-path:polygon(0 0,100% 0,50% 100%); }
+
+/* ---------- chart axis / grid (SVG + HTML charts) ---------- */
+.ax line,.ax path{ stroke:var(--ink-3); stroke-width:1; shape-rendering:crispEdges; }
+.ax text{ font:400 11px var(--mono); fill:var(--ink-3); }
+.gridline{ stroke:var(--grid); stroke-width:1; shape-rendering:crispEdges; }
+svg text{ font-family:var(--cond); }
+svg .t-lbl{ font:500 11px var(--cond); letter-spacing:.1em; text-transform:uppercase; fill:var(--ink-2); }
+svg .t-data{ font:400 12px var(--mono); fill:var(--ink); }
+svg.fit{ display:block; width:100%; height:auto; overflow:visible; }
+
+/* HTML bar chart (keeps text real-size on phones) */
+.hbars{ display:grid; grid-template-columns:minmax(150px,200px) 1fr; column-gap:14px; row-gap:13px; align-items:center; position:relative; }
+.hbars .name{ font:400 13px/1.25 var(--sans); color:var(--ink-2); text-align:right; }
+.hbars .name small{ display:block; font:400 11.5px/1.3 var(--sans); color:var(--ink-3); }
+.hbars .track{ position:relative; height:22px; }
+.hbars .bar{ position:absolute; left:0; top:0; bottom:0; background:var(--bar); }
+.hbars .val{ background:var(--page); padding-right:3px; position:absolute; top:50%; transform:translateY(-50%); font:500 12.5px var(--mono); color:var(--ink); padding-left:7px; white-space:nowrap; }
+.hbars .row-hl .name{ color:var(--blue); font-weight:600; }
+.hbars .row-hl .bar{ background:var(--blue); }
+.hbars .row-hl .val{ color:var(--blue); font-weight:600; }
+.hbars .axis{ grid-column:2; position:relative; height:18px; border-top:1px solid var(--ink-3); }
+.hbars .axis span{ position:absolute; top:4px; transform:translateX(-50%); font:400 11px var(--mono); color:var(--ink-3); }
+.hbars .axis span:first-child{ transform:none; } .hbars .axis span[style="left:100.0%"],.hbars .axis span[style="left:100.00%"]{ transform:translateX(-100%); }
+
+.hbars .track,.hbars .axis{ z-index:1; }
+
+/* tooltip (one per page, driven by [data-tip]) */
+.tip{ position:fixed; z-index:50; pointer-events:none; background:var(--ink); color:var(--paper);
+  font:400 12px/1.35 var(--mono); padding:5px 7px; border-radius:2px; opacity:0; transition:opacity .08s; max-width:240px; }
+.tip.on{ opacity:1; }
+[data-tip]{ cursor:default; }
+
+/* green-bar fanfold listing */
+.listing{ position:relative; padding:0 30px; background:var(--paper);
+  box-shadow:0 1px 1px rgba(60,50,30,.08), 0 8px 16px -12px rgba(60,50,30,.4); border-left:1px dashed var(--paper-edge); border-right:1px dashed var(--paper-edge);
+  --lh:21px;
+  background-image:
+    radial-gradient(circle at 14px 50%, #fff 0 5px, var(--paper-edge) 5.5px, transparent 6.5px),
+    radial-gradient(circle at calc(100% - 14px) 50%, #fff 0 5px, var(--paper-edge) 5.5px, transparent 6.5px),
+    var(--grain), var(--fibre),
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--greenbar) 72%, var(--paper)) 0 calc(var(--lh)*3), transparent calc(var(--lh)*3) calc(var(--lh)*6));
+  background-size:100% calc(var(--lh)*2), 100% calc(var(--lh)*2), 180px 180px, 800px 800px, calc(100% - 56px) 100%;
+  background-position:0 0, 0 0, 0 0, 0 0, 28px 0;
+  background-repeat:repeat-y, repeat-y, repeat, repeat, no-repeat; }
+.listing pre{ margin:0; padding:calc(var(--lh)*1) 6px; font:500 13px/var(--lh) var(--mono); color:var(--ink); overflow:hidden; white-space:pre; filter:url(#type-ink); }
+.listing .lb{ color:var(--blue); font-weight:600; }   /* label */
+.listing .op{ color:var(--ink); font-weight:600; }    /* opcode */
+.listing .ar{ color:#5f4a2b; }                        /* operand */
+.listing .cm{ color:var(--ink-3); font-style:italic; }/* comment */
+.listing .ln{ color:var(--paper-edge); }              /* line number */
+
+/* teleprinter strip */
+.strip{ position:relative; background:var(--paper); padding:18px 20px 22px; font:500 14px/1.7 var(--mono); color:#2b2924; text-transform:uppercase;
+  --z:7px; clip-path:polygon(0 0,100% 0,100% calc(100% - var(--z)), 96% 100%, 92% calc(100% - var(--z)), 88% 100%, 84% calc(100% - var(--z)), 80% 100%, 76% calc(100% - var(--z)), 72% 100%, 68% calc(100% - var(--z)), 64% 100%, 60% calc(100% - var(--z)), 56% 100%, 52% calc(100% - var(--z)), 48% 100%, 44% calc(100% - var(--z)), 40% 100%, 36% calc(100% - var(--z)), 32% 100%, 28% calc(100% - var(--z)), 24% 100%, 20% calc(100% - var(--z)), 16% 100%, 12% calc(100% - var(--z)), 8% 100%, 4% calc(100% - var(--z)), 0 100%);
+  background-image:var(--grain), var(--fibre), linear-gradient(to right, rgba(0,0,0,.04), transparent 6%, transparent 94%, rgba(0,0,0,.04)), linear-gradient(to bottom, rgba(0,0,0,.025), transparent 18%);
+  background-size:180px 180px, 800px 800px, auto, auto; background-color:var(--paper); }
+.strip > div{ filter:url(#type-ink); }
+.w{ white-space:nowrap; }
+.strip .who{ color:var(--ink-3); }
+.strip .agc{ color:#1d1b18; }
+.strip .t{ color:var(--ink-3); white-space:nowrap; }
+
+/* DSKY EL */
+.el-window{ background:var(--el-window); border-radius:3px; }
+.lamp{ display:flex; align-items:center; justify-content:center; text-align:center; width:78px; height:42px; border-radius:2px;
+  font:600 10.5px/1.1 var(--cond); letter-spacing:.08em; text-transform:uppercase; color:#1e1d1a;
+  background:var(--lampwhite-off); box-shadow:inset 0 0 0 1px rgba(0,0,0,.35), inset 0 2px 4px rgba(0,0,0,.25); }
+.lamp.white.on{ background:var(--lampwhite); box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 0 10px rgba(243,239,224,.55); }
+.lamp.amber{ background:var(--amber-off); color:#2a2419; }
+.lamp.amber.on{ background:var(--amber); box-shadow:inset 0 0 0 1px rgba(0,0,0,.25), 0 0 10px rgba(230,168,58,.45); }
+
+@media (max-width:520px){
+  .fig{ margin:44px 0 50px; }
+  .hbars{ grid-template-columns:1fr; row-gap:4px; }
+  .hbars .name{ text-align:left; margin-top:6px; }
+  .hbars .axis{ grid-column:1; }
+  
+  .listing{ padding:0 22px; --lh:19px; background-size:100% calc(var(--lh)*2),100% calc(var(--lh)*2),180px 180px,800px 800px,calc(100% - 40px) 100%; background-position:-4px 0, 4px 0, 0 0, 0 0, 20px 0; }
+  .listing pre{ font-size:11.5px; padding-left:2px; padding-right:2px; }
+  .strip{ font-size:12.5px; padding:14px 14px 20px; }
+}
+
+/* ======================= components used by the kitchen-sink figures ======================= */
+.top{padding:40px 0 4px}
+.top h1{font:600 22px/1.25 var(--sans);margin:0 0 6px}
+.top p{margin:0;color:var(--ink-2);font-size:14.5px}
+/* palette + type specimens */
+.pal{display:grid;grid-template-columns:1fr 1fr;gap:24px 30px}
+.swg .lbl{margin-bottom:10px}
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:11px 10px}
+.sw{display:flex;flex-direction:column;gap:2px}
+.chipc{display:block;height:26px;border-radius:2px}
+.chipc.edge{box-shadow:inset 0 0 0 1px var(--rule)}
+.sw .data{font-size:11.5px}.sw .hx{font:400 11px var(--mono);color:var(--ink-3)}
+.types,.arrows{margin-top:34px;display:grid;gap:15px}
+.ty{display:grid;grid-template-columns:220px 1fr;gap:14px;align-items:baseline;border-top:1px solid var(--grid);padding-top:13px}
+.arrows .ty{align-items:center}
+/* bars */
+.hlname{color:var(--blue)!important;font-weight:600}
+.hbars.nt{grid-template-columns:70px 1fr}
+.hbars.nt .name{font-size:13px;text-align:right}
+.samp{font:600 11px var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--stamp);margin-left:10px;border:1.25px solid var(--stamp);padding:2px 4px 1px;border-radius:2px}
+/* flow: desktop / phone variants */
+svg.flow-m{display:none}
+/* ternary grid */
+.tg-wrap{max-width:440px}
+.tgrid rect[data-tip]:hover{stroke:var(--ink);stroke-width:1}
+.tkey{display:flex;gap:16px;align-items:center;margin-top:13px;font:400 12.5px var(--mono)}
+.tkey i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px}
+.trip{display:flex;flex-wrap:wrap;gap:12px 22px}
+.tr{display:inline-flex;align-items:center;gap:7px}
+.sq{display:inline-flex;gap:3px;padding:3px;box-shadow:inset 0 0 0 1px var(--rule)}.sq i{display:inline-block;width:11px;height:11px}
+.tr .data{min-width:2ch}
+.lut{display:grid;grid-template-columns:repeat(27,1fr);gap:2px;max-width:560px}
+.lut i{height:18px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--paper-edge)}
+.lut i.on{background:var(--ink);box-shadow:none}
+.lutax{max-width:560px;display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:3px}
+/* attention heatmap (HTML grid so labels stay real size) */
+.att{display:grid;grid-template-columns:44px repeat(var(--n),minmax(0,1fr));gap:2px;max-width:470px}
+.att .c{aspect-ratio:1}
+.att .c.m{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 6L6 0' stroke='%23d9d3c3' stroke-width='1'/%3E%3C/svg%3E")}
+.att .c[data-tip]:hover{outline:1.5px solid var(--ink);outline-offset:-1px}
+.att .ql{font-size:11.5px;text-align:right;padding-right:6px;align-self:center}
+.att .kl{font-size:11px;text-align:center;padding-top:4px}
+.att-yl{grid-column:1/-1;margin-bottom:6px}
+.att-xl{grid-column:2/-1;margin-top:8px}
+/* memory map */
+.memh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.banks{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}
+.bk{height:40px;background:var(--blue-2);border-radius:1px;padding:3px 4px;display:flex;flex-direction:column;justify-content:space-between}
+.bk span{font:400 11px var(--mono);color:var(--blue)}
+.bk b{font:600 10.5px var(--cond);letter-spacing:.08em}
+.bk.sys{background:var(--rule)} .bk.sys span,.bk.sys b{color:var(--ink-2)}
+.bk.tok{background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-edge)} .bk.tok span,.bk.tok b{color:var(--ink)}
+.bk.loop{background:var(--blue)} .bk.loop span,.bk.loop b{color:#fff}
+.bk:hover,.es:hover{outline:1.5px solid var(--ink);outline-offset:-1px}
+.memk{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font:400 12.5px var(--sans);color:var(--ink-2)}
+.memk i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.memk i.w{background:var(--blue-2)}.memk i.tok{background:var(--paper-2);box-shadow:inset 0 0 0 1px var(--paper-edge)}.memk i.loop{background:var(--blue)}.memk i.sys{background:var(--rule)}
+.ebar{display:flex;gap:2px;height:46px}
+.es{padding:5px 6px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;overflow:hidden}
+.es b{font:600 11px var(--cond);letter-spacing:.06em;white-space:nowrap}
+.es span{font:400 11px var(--mono)}
+.es.lut{background:var(--blue-2);color:var(--blue)}.es.kv{background:var(--paper-2);color:var(--ink)}.es.act{background:var(--rule);color:var(--ink)}
+.es.free{background:#fff;box-shadow:inset 0 0 0 1px var(--rule);color:var(--ink-3);padding:5px 3px}
+.eax{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:4px}
+/* stacked time bar with tiered direct labels */
+.tb{position:relative;padding-right:64px}
+.tin{position:relative;padding-top:92px}
+.tbar{display:flex;height:30px}
+.ts{background:var(--bar);border-right:2px solid #fff}.ts.w{background:var(--blue)}
+.ts:hover{filter:brightness(.9)}
+.ttot{position:absolute;right:0;top:92px;line-height:30px;font-weight:500;white-space:nowrap}
+.tl{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;white-space:nowrap;line-height:1.3}
+.tl b{font:500 11px var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.tl span{font:400 12px var(--mono);color:var(--ink-2)}
+.tl.t1{top:50px}.tl.t2{top:6px}.tl.t3{top:130px}
+.tl.ra{transform:none;align-items:flex-end}
+.tl .br{display:none}
+.ld{position:absolute;width:1px;background:var(--ink-3)}
+.ld.t1{top:82px;height:10px}.ld.t2{top:38px;height:54px}.ld.t3{top:122px;height:8px}
+.tax{position:relative;height:16px;margin-top:44px;border-top:1px solid var(--ink-3);font-size:11px;color:var(--ink-3)}
+.tax span{position:absolute;top:2px;transform:translateX(-50%)}
+.tax span:first-child{transform:none}
+/* listing */
+.listing{max-width:560px}
+.lhead{display:flex;justify-content:space-between;align-items:center;height:var(--lh);line-height:var(--lh);padding:0 6px;color:var(--ink-3)}
+.listing pre{padding-top:0;padding-bottom:var(--lh)}
+/* core rope */
+.rope-svg{position:relative;padding-left:58px}
+.wl{position:absolute;left:0;transform:translateY(-50%);font:500 11px var(--cond);letter-spacing:.1em;text-transform:uppercase}
+.wl.p{color:var(--copper)}.wl.n{color:var(--copper-2)}
+.rope-l{display:grid;grid-template-columns:repeat(var(--n),1fr);margin-left:58px;margin-top:6px;text-align:center}
+.rope-l b{display:block;font:500 15px var(--mono)}
+.rope-l i{display:block;font:400 11px/1.25 var(--sans);font-style:normal;color:var(--ink-3);white-space:nowrap}
+.rope-l .mb{display:none}
+.rope-l .p b{color:var(--copper)}.rope-l .n b{color:var(--copper-2)}.rope-l .z b{color:var(--ink-3)}
+/* data file card (index card: red head rule, blue ruling) */
+.dcard{padding:18px 22px 14px;max-width:560px;font:500 13.5px/26px var(--mono);color:#141310;background-color:color-mix(in srgb,var(--paper) 52%,#fff);
+  box-shadow:0 1px 1px rgba(60,50,30,.08), 0 10px 18px -12px rgba(60,50,30,.42);
+  background-image:var(--grain),var(--fibre),radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(120,100,60,.07)),linear-gradient(to bottom,transparent 77px,rgba(179,55,42,.4) 77px,rgba(179,55,42,.4) 78px,transparent 78px),
+  repeating-linear-gradient(to bottom,transparent 0 25px,var(--blue-2) 25px 26px);background-size:180px 180px,800px 800px,auto,auto,auto;background-position:0 0,0 0,0 0,0 0,0 12px}
+.dcard .ex{filter:url(#type-ink) contrast(1.08)}
+.dhead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;margin-bottom:20px}
+.ex{padding:0 0 26px}
+.ex .who{color:var(--ink-2)}
+.dfoot{display:flex;justify-content:space-between;color:var(--ink-3)}
+/* DSKY */
+.dsky{display:flex;flex-direction:column;align-items:center}
+.plate{position:relative;width:342px;max-width:100%;padding:18px 14px 16px;background:linear-gradient(160deg,#9a9d9e,var(--dsky-grey) 40%,var(--dsky-grey-2));border-radius:3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.25),0 2px 6px rgba(0,0,0,.18)}
+.scr{position:absolute;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c4c6c6,#5d6162 70%);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+.scr:nth-child(1){top:5px;left:5px}.scr:nth-child(2){top:5px;right:5px}.scr:nth-child(3){bottom:5px;left:5px}.scr:nth-child(4){bottom:5px;right:5px}
+.dwin{position:relative;padding:6px;background:#0c0e0d;border-radius:3px;box-shadow:inset 0 2px 6px rgba(0,0,0,.6);width:fit-content;margin:0 auto}
+.dwin::after{content:"";position:absolute;inset:6px;border-radius:3px;pointer-events:none;
+  background:linear-gradient(152deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 34%,transparent 35%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.28))}
+.dsky-svg{display:block;max-width:100%;height:auto}
+.lamps{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.lamps .lamp{width:74px}
+.regl{display:flex;gap:4px 16px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:11.5px;color:var(--ink-2)}
+/* teleprinter strip */
+.stripw{max-width:520px;filter:drop-shadow(0 3px 5px rgba(60,50,30,.18))}
+
+@media (max-width:560px){
+  svg.flow-d{display:none} svg.flow-m{display:block}
+  .pal{grid-template-columns:1fr}
+  .ty{grid-template-columns:1fr;gap:4px}
+  .banks{grid-template-columns:repeat(6,1fr)}
+  .hbars.nt{grid-template-columns:58px 1fr;row-gap:13px}
+  .hbars.nt .name{margin-top:0;text-align:right}
+  .hbars.nt .axis{grid-column:2}
+  .rope-svg{padding-left:0}
+  .wl.n{transform:translateY(-150%)} .wl.p{transform:translateY(30%)}
+  .rope-l{margin-left:0} .rope-l .mb{display:inline}
+  .dcard{padding:16px 14px 12px;font-size:12.5px}
+  .tb{padding-right:56px}
+  .tl.ra{top:22px} .tl .br{display:inline} .tl.ra b{text-align:right}
+}
+
+/* Fig. 15: animated DSKY (dsky-anim.js mounts into .dskyan; non-interactive). DSKY left, step list right; phone: stacked. */
+.dskyan{display:flex;align-items:flex-start;gap:30px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.dskyan-hw{flex:none;width:380px;max-width:100%}
+.dskyan-hw svg{display:block;width:100%;height:auto;overflow:visible}
+.dskyan-side{flex:1;min-width:0;padding-top:6px}
+.dskyan-scenes{display:none}
+.dskyan .gh,.dskyan-scenes span{display:flex;align-items:center;gap:6px;font:500 var(--lbl)/1.2 var(--cond);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.dskyan .on>.gh,.dskyan-scenes span.on{color:var(--ink)} .dskyan .past>.gh,.dskyan-scenes span.past{color:var(--ink-2)}
+svg.ring{flex:none;display:block;overflow:visible}
+svg.ring circle{fill:none;stroke-width:1.5}
+svg.ring .trk{stroke:var(--grid)} svg.ring .prg{stroke:var(--blue)} svg.ring .dot{stroke:currentColor;stroke-width:1;fill:#fff}
+.on svg.ring .dot{fill:var(--blue);stroke:var(--blue)} .past svg.ring .dot{fill:var(--ink-3);stroke:var(--ink-3)} .past svg.ring .prg{stroke:var(--ink-3)}
+.grp{margin-bottom:10px}
+.grp ol{list-style:none;margin:2px 0 0;padding:0 0 0 18px}
+.grp li{padding:1px 0 1px 8px;border-left:2px solid transparent}
+.grp li b{display:block;font:500 12px/1.3 var(--mono);color:var(--ink-3)}
+.grp li b i{font-style:normal;font-weight:400;font-size:10px;letter-spacing:.06em;margin-right:2px}
+.grp li span{display:block;font:400 12.5px/1.3 var(--sans);color:var(--ink-3)}
+.grp.on li b{color:var(--ink-2)}
+.grp li.done b{color:var(--ink)} .grp li.done span{color:var(--ink-2)}
+.grp li.cur{border-left-color:var(--blue)} .grp li.cur b{color:var(--blue);font-weight:600} .grp li.cur span{color:var(--ink)}
+/* lines the computer shows (not keyed): same face, lighter weight, small AGC tag */
+.grp li.agc b,.grp.on li.agc b,.grp li.agc.done b,.grp li.agc.cur b{font-weight:400;color:var(--ink-3)}
+.grp li.agc.cur b,.grp li.agc.done b{color:var(--ink-2)} .grp li.agc.cur b i{color:var(--blue)}
+@media (max-width:560px){
+  .dskyan{flex-direction:column;align-items:center;gap:0}
+  .dskyan-hw{width:100%;max-width:420px}
+  .dskyan-side{width:100%;padding-top:14px}
+  .dskyan-scenes{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin-bottom:10px}
+  .dskyan-scenes span{gap:4px}
+  .dskyan-groups{display:grid}
+  .grp{grid-area:1/1;visibility:hidden;margin:0}
+  .grp.on{visibility:visible}
+  .grp .gh{display:none}
+  .grp ol{padding:0;margin:0}
+  .grp li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:baseline;padding:3px 0 3px 8px}
+}
+
+
+/* post typography on top of kitchensink/fig.css; figure components come from ../notes (injected) and figs.html */
+.post{ padding:40px var(--gut) 96px; }
+.post h1{ font:600 28px/1.2 var(--sans); margin:0 0 22px; letter-spacing:-.005em; }
+.post h2{ font:600 21px/1.25 var(--sans); margin:68px 0 14px; }
+.post h3{ font:600 16.5px/1.3 var(--sans); margin:38px 0 8px; }
+.post p, .post li{ font-size:16.5px; line-height:1.6; }
+.post p{ margin:0 0 16px; }
+.post ul, .post ol{ padding-left:22px; margin:0 0 18px; }
+.post li{ margin:0 0 8px; }
+.post li::marker{ color:var(--ink-3); }
+.post ol li::marker{ font:600 14px var(--cond); color:var(--blue); }
+.post a{ color:var(--blue); text-underline-offset:2px; }
+.post code{ font:400 .86em var(--mono); }
+.post table{ border-collapse:collapse; margin:16px 0 20px; font-size:14.5px; width:100%; }
+.post th, .post td{ text-align:left; padding:7px 10px 6px 0; border-top:1px solid var(--rule); vertical-align:top; }
+.post th{ font:500 var(--lbl)/1.2 var(--cond); letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); border-top:0; }
+.post img{ max-width:100%; height:auto; }
+.post .fig img.pic{ display:block; width:100%; height:auto; }
+.post .fig .fig-body:has(img.pic){ overflow:hidden; }
+.post img.pic[src*="nasm_weaving"]{ transform:scale(1.05); transform-origin:100% 100%; }   /* hides a punch-hole speck in the scan's top-left corner */
+.post .fig{ margin:44px 0 48px; }
+/* no "Fig. N" labels or rule above captions; a figure without a caption has no figcaption */
+.post .fig-n{ display:none; }
+.post .fig figcaption{ border-top:0; padding-top:0; margin-top:14px; }
+
+/* Claude's draft text: [bracketed] in post.md. Tinted so it's clear what is still not Andrew's */
+.draft{ background:#eef2f9; box-shadow:-8px 0 0 #eef2f9, 8px 0 0 #eef2f9; border-radius:1px; }
+p.draft, li.draft{ position:relative; }
+p.draft::before{ content:""; position:absolute; left:-8px; top:0; bottom:0; width:2px; background:#b9c8e3; }
+figcaption .draft{ box-shadow:none; padding:0 2px; }
+.flag{ display:inline-block; font:600 10px/1 var(--cond); letter-spacing:.14em; text-transform:uppercase; color:var(--stamp); border:1.5px solid var(--stamp); border-radius:2px; padding:3px 4px 2px; vertical-align:1px; white-space:nowrap; }
+.miss{ color:var(--stamp); font:500 13px var(--mono); border:1px dashed var(--stamp); padding:6px 8px; display:block; }
+
+/* hero: the live terminal, in an auto-height iframe; a little wider than the text column */
+#hero-wrap{ margin:30px calc(-1 * var(--gut)) 34px; }
+#hero-wrap iframe{ display:block; width:100%; border:0; height:560px; background:transparent; }
+
+/* details (model card) */
+.post details{ margin:20px 0 24px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule); }
+.post details > summary{ list-style:none; cursor:pointer; padding:12px 0 11px; font:600 12px/1.2 var(--cond); letter-spacing:.12em; text-transform:uppercase; color:var(--ink); display:flex; align-items:center; gap:10px; -webkit-tap-highlight-color:transparent; }
+.post details > summary::-webkit-details-marker{ display:none; }
+.post details > summary::before{ content:"+"; font:600 15px/1 var(--mono); color:var(--blue); width:12px; }
+.post details[open] > summary::before{ content:"−"; }
+.post details > summary small{ font:400 12.5px var(--sans); letter-spacing:0; text-transform:none; color:var(--ink-3); }
+.post details .mc{ margin:4px 0 18px; }
+.mc-v p{ margin:0; font-size:14px; line-height:1.5; }
+
+/* status pill for the hot reload */
+#live{ position:fixed; right:10px; bottom:10px; z-index:60; font:500 10.5px/1 var(--mono); color:var(--ink-3); background:rgba(255,255,255,.9); border:1px solid var(--rule); border-radius:10px; padding:5px 8px; }
+#live.ok{ opacity:0; transition:opacity .6s 1.5s; }
+#live.err{ color:var(--stamp); border-color:var(--stamp); }
+
+@media (max-width:560px){
+  .post{ padding-top:26px; }
+  .post h1{ font-size:24px; }
+  .post h2{ font-size:19px; margin-top:56px; }
+  .post p, .post li{ font-size:16px; }
+  .post .fig{ margin:36px 0 40px; }
+}
+/* touch: never leave a hover state stuck on after a tap */
+@media (hover:none){ [data-tip]:hover, [data-tip]:hover *{ filter:none !important; outline:none !important; } }
+
+/* notes page: prose + a few components on top of kitchensink/fig.css */
+.notes{ padding-bottom:80px; }
+.notes .top h1{ font:600 24px/1.25 var(--sans); }
+.notes .top p{ font-size:14px; line-height:1.5; }
+.notes h2{ font:600 20px/1.25 var(--sans); margin:64px 0 14px; padding-top:16px; border-top:2px solid var(--ink); display:flex; gap:12px; align-items:baseline; }
+.notes h2 b{ font:600 13px/1 var(--cond); letter-spacing:.08em; color:var(--page); background:var(--ink); padding:4px 7px 3px; border-radius:2px; flex:none; position:relative; top:-2px; }
+.notes h3{ font:600 16px/1.3 var(--sans); margin:34px 0 8px; }
+.notes p{ margin:0 0 14px; }
+.notes p.cap{ font-size:13px; color:var(--ink-3); margin-top:6px; }
+.notes ul.tight, .notes ol.steps{ padding-left:20px; margin:12px 0 18px; font-size:15px; line-height:1.5; }
+.notes ul.tight li, .notes ol.steps li{ margin:0 0 7px; }
+.notes ul.tight li::marker{ color:var(--ink-3); }
+.notes ol.steps li::marker{ font:600 13px var(--cond); color:var(--blue); }
+.notes .data{ font-size:.86em; overflow-wrap:anywhere; }
+.notes .data.blk{ display:block; margin:5px 0 0; font-size:12.5px; }
+.notes .data.lc{ text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--ink); }
+.decide li b{ color:var(--stamp); }
+.foot{ margin-top:56px; padding-top:12px; border-top:1px solid var(--rule); }
+
+img.hero{ display:block; width:100%; height:auto; border:1px solid var(--rule); }
+img.photo{ display:block; width:100%; height:auto; filter:grayscale(1) contrast(1.03); }
+.credit{ color:var(--ink-3); }
+
+/* draft line */
+.snip{ margin:16px 0; padding:11px 14px 12px 15px; border-left:3px solid var(--blue); background:color-mix(in srgb,var(--blue-2) 28%,#fff); font:400 16.5px/1.5 var(--sans); color:var(--ink); }
+.snip .lbl{ display:block; color:var(--blue); margin-bottom:5px; }
+
+/* [verify] */
+.flag{ display:inline-block; font:600 10px/1 var(--cond); letter-spacing:.14em; text-transform:uppercase; color:var(--stamp); border:1.5px solid var(--stamp); border-radius:2px; padding:3px 4px 2px; vertical-align:1px; white-space:nowrap; }
+
+/* transcript table */
+.tx{ display:grid; grid-template-columns:minmax(0,10fr) minmax(0,15fr) auto; column-gap:16px; margin:16px 0 20px; background:var(--paper); border:1px solid var(--paper-edge); border-radius:2px; padding:4px 14px 6px; background-image:var(--grain); }
+.tx > div{ padding:9px 0 8px; border-top:1px solid var(--paper-edge); }
+.tx .tx-h{ border-top:0; padding:8px 0 6px; }
+.tx .r{ text-align:right; }
+.tx-p{ font:400 13px/1.4 var(--mono); color:var(--ink-2); overflow-wrap:anywhere; }
+.tx-r{ font:500 13px/1.4 var(--mono); color:var(--ink); overflow-wrap:anywhere; }
+.tx-n{ font:400 12.5px/1.4 var(--sans); color:var(--ink-2); margin-top:3px; }
+.tx-k{ font:500 12.5px/1.5 var(--mono); color:var(--ink-2); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.seen{ display:inline-block; margin-left:8px; font:600 9.5px/1 var(--cond); letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); border:1px solid var(--ink-3); border-radius:2px; padding:2px 3px 1px; vertical-align:1px; white-space:nowrap; }
+
+/* stepped figure panels */
+.step + .step{ margin-top:30px; }
+.step > .lbl{ margin-bottom:12px; line-height:1.5; }
+.sn{ display:inline-block; width:17px; height:17px; border-radius:50%; background:var(--ink); color:#fff; font:600 11px/17px var(--cond); text-align:center; letter-spacing:0; margin-right:8px; }
+.chip b{ font-size:14px; padding:6px 5px 5px; min-width:20px; }
+.chip b .sp{ font-size:11px; }
+.chips{ gap:9px 3px; }
+.hbars.nt.wide{ grid-template-columns:170px 1fr; }
+.hbars.nt .name small{ font:400 11.5px/1.3 var(--sans); color:var(--ink-3); display:block; margin-top:1px; }
+.hbars .track{ margin-right:74px; } .hbars .axis{ margin-right:74px; }
+.samp.ok{ color:var(--blue); border-color:var(--blue); }
+.hbars.lad{ grid-template-columns:minmax(150px,190px) 1fr; }
+.hbars.lad .name{ font:400 13px/1.25 var(--sans); color:var(--ink-2); }
+.hbars.lad .track{ margin-right:64px; } .hbars.lad .axis{ margin-right:64px; }
+.hbars.lad .axis span:last-child{ transform:translateX(-50%); }
+
+/* side by side */
+.vs{ display:grid; grid-template-columns:1fr 1fr; gap:26px 28px; align-items:start; }
+.vs-c{ min-width:0; }
+.vs-c > .lbl{ margin-bottom:11px; }
+.vs-c .note{ margin-top:12px; }
+.vs .listing pre{ white-space:pre-wrap; font-size:12.5px; }
+.vs .hbars .track, .vs .hbars .axis{ margin-right:40px; }
+.vs .hbars.nt{ grid-template-columns:44px 1fr; }
+.wgrid{ display:grid; grid-template-columns:repeat(12,1fr); gap:2px; }
+.wgrid i{ font:500 11px/1 var(--mono); font-style:normal; text-align:center; padding:7px 0 6px; background:var(--paper); color:var(--ink-3); }
+.wgrid i.l1{ background:#dfe6f2; color:var(--ink); } .wgrid i.l2{ background:#b9c8e3; color:var(--ink); } .wgrid i.l3{ background:#6f8cc0; color:#fff; } .wgrid i.l4{ background:var(--blue); color:#fff; }
+.wgrid i.n.l1{ background:#ece5d3; } .wgrid i.n.l2{ background:#d6ccb1; } .wgrid i.n.l3{ background:#8f8978; } .wgrid i.n.l4{ background:var(--ink); }
+.wpack{ margin-top:12px; font-size:12px !important; line-height:1.6; color:var(--ink-2); word-spacing:.25em; }
+.wpack .lbl{ display:block; margin-bottom:4px; word-spacing:0; }
+
+/* log timeline */
+.tq{ display:grid; grid-template-columns:minmax(150px,200px) 1fr; column-gap:14px; row-gap:13px; align-items:center; }
+.tq-n{ font:400 13px/1.25 var(--sans); color:var(--ink-2); text-align:right; }
+.tq-n small{ display:block; font:400 11.5px/1.3 var(--sans); color:var(--ink-3); }
+.tq-t{ position:relative; height:24px; border-bottom:1px solid var(--rule); }
+.tq-t .dot{ position:absolute; top:50%; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%; background:var(--ink); box-shadow:0 0 0 2px var(--page); }
+.tq-t .dot.hl{ background:var(--blue); }
+.tq-v{ position:absolute; top:50%; transform:translateY(-50%); font:500 12.5px var(--mono); white-space:nowrap; background:var(--page); padding:0 3px; }
+.tq-v.r{ margin-left:10px; } .tq-v.l{ transform:translate(-100%,-50%); margin-left:-10px; }
+.tq-v.hl{ color:var(--blue); font-weight:600; }
+.tq-ax{ grid-column:2; position:relative; height:18px; }
+.tq-ax span{ position:absolute; top:0; transform:translateX(-50%); font:400 11px var(--mono); color:var(--ink-3); white-space:nowrap; }
+
+/* scale table */
+.scale{ display:grid; grid-template-columns:minmax(0,1.2fr) 1fr 1.2fr; gap:0 14px; margin:16px 0 4px; font-size:14.5px; }
+.scale > *{ padding:7px 0 6px; border-top:1px solid var(--rule); }
+.scale > .lbl{ border-top:0; }
+
+/* model card */
+.mc{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:0 18px; padding:6px 20px 16px; background-image:var(--grain); margin:18px 0; }
+.mc-h{ grid-column:1/-1; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; padding:14px 0 14px; border-bottom:2px solid var(--ink); }
+.mc-t{ font:600 19px/1.2 var(--mono); flex:1; }
+.mc-k, .mc-v{ padding:12px 0 11px; border-top:1px solid var(--paper-edge); }
+.mc-h + .mc-k, .mc-h + .mc-k + .mc-v{ border-top:0; }
+.mc-k{ color:var(--ink) !important; padding-top:15px; }
+.mc-v{ font:400 14px/1.5 var(--sans); }
+.mc-v b{ font-weight:600; }
+.ev{ display:grid; grid-template-columns:auto minmax(40px,1fr) auto; gap:6px 10px; align-items:center; margin:12px 0 10px; max-width:420px; }
+.ev-n{ font-size:13px; color:var(--ink-2); }
+.ev-t{ height:11px; background:var(--paper-2); position:relative; }
+.ev-t i{ position:absolute; left:0; top:0; bottom:0; background:var(--ink-2); }
+.ev-v{ text-align:right; font-size:12.5px !important; }
+
+@media (max-width:560px){
+  .notes h2{ font-size:18.5px; margin-top:52px; }
+  .snip{ font-size:15.5px; padding:10px 12px 11px 13px; }
+  .tx{ grid-template-columns:minmax(0,1fr) auto; column-gap:10px; padding:2px 12px 6px; }
+  .tx .tx-h:nth-child(2){ display:none; }
+  .tx-p{ grid-column:1; padding-bottom:0 !important; }
+  .tx-r{ grid-column:1; grid-row:auto; border-top:0 !important; padding-top:3px !important; }
+  .tx-k{ grid-column:2; }
+  .vs{ grid-template-columns:1fr; }
+  .hbars.nt, .hbars.nt.wide{ grid-template-columns:104px 1fr; row-gap:11px; }
+  .hbars.nt .name{ text-align:right; margin-top:0; }
+  .hbars.nt .axis{ grid-column:2; }
+  .vs .hbars.nt{ grid-template-columns:40px 1fr; }
+  .hbars .track, .hbars .axis{ margin-right:66px; }
+  .hbars.nt.wide .track, .hbars.nt.wide .axis{ margin-right:112px; }
+  .hbars.lad{ grid-template-columns:1fr; }
+  .tq{ grid-template-columns:1fr; row-gap:3px; }
+  .tq-n{ text-align:left; margin-top:8px; } .tq-n small{ display:inline; margin-left:6px; }
+  .tq-ax{ grid-column:1; margin-top:4px; }
+  .tq-ax span:nth-child(odd){ display:none; }
+  .mc{ grid-template-columns:1fr; padding:4px 14px 12px; }
+  .mc-v{ border-top:0; padding-top:0; }
+  .mc-k{ padding-bottom:4px; }
+  .mc-h + .mc-k{ border-top:0; }
+  .scale{ font-size:13.5px; gap:0 8px; }
+}
+.tq-ax span:nth-child(5){ display:none; }
+@media (max-width:560px){
+  .tx-k{ border-top:0 !important; padding-top:3px !important; }
+  .mc-t{ font-size:16px; white-space:nowrap; flex-basis:100%; order:3; }
+}
+
+/* ---- round 2 ---- */
+/* touch: no tap highlight, no sticky hover; hover styling only where a real pointer can hover */
+[data-tip]{ -webkit-tap-highlight-color:transparent; }
+@media (hover:hover) and (pointer:fine){
+  .chip[data-tip]:hover b{ border-color:var(--ink-3); }
+  .hbars .track[data-tip]:hover .bar{ filter:brightness(.9); }
+  .mb:hover .mb-c{ outline:1.5px solid var(--ink); outline-offset:1px; }
+  .rb-t i:hover, .wgrid i:hover{ filter:brightness(.9); }
+}
+
+/* chips: room for the number underneath */
+.chips.p .chip{ min-width:36px; }
+.chips.sm{ gap:6px 3px; }
+.chips.sm .chip b{ font-size:12.5px; padding:5px 4px 4px; min-width:18px; }
+.ctx{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 6px; margin:0 0 16px; }
+.ctx .chips{ display:inline-flex; }
+.ctx .q{ font:600 13px/1 var(--mono); color:var(--blue); border:1.25px dashed var(--blue); border-radius:2px; padding:5px 7px 4px; }
+
+/* frontier scale cells */
+.sx b{ font:600 13.5px/1.3 var(--mono); }
+.sx small{ display:block; font:400 12px/1.35 var(--mono); color:var(--ink-3); margin-top:1px; }
+
+/* round trip */
+.trip{ display:flex; flex-direction:column; }
+.tr{ display:grid; grid-template-columns:76px minmax(0,1fr); column-gap:12px; padding:11px 0 10px; border-top:1px solid var(--rule); }
+.trip > .tr:first-child{ border-top:0; }
+.tr-w{ padding-top:3px; }
+.tr.g .tr-w{ color:var(--ink); } .tr.l .tr-w{ color:var(--blue); }
+.tr-b > b{ font:600 14.5px/1.3 var(--sans); }
+.notes .tr-b p{ margin:3px 0 0; font-size:13.5px; line-height:1.45; color:var(--ink-2); }
+.tr-s{ margin-top:8px; display:flex; flex-wrap:wrap; gap:6px 8px; align-items:center; }
+.tr-s .arw{ width:20px; }
+.tr-s .data{ font-size:12.5px; }
+.tr-agc{ border:1.5px solid var(--ink); border-radius:3px; padding:0 12px 6px; margin:4px 0; background-image:var(--grain); background-color:var(--paper); }
+.tr-agc .tr{ border-top-color:var(--paper-edge); }
+.tr-h{ padding:10px 0 2px; }
+.tr-loop{ border-left:3px solid var(--blue); padding-left:11px; margin:4px 0 6px; }
+.tr-loop > .lbl{ padding:10px 0 0; }
+.tr-loop .tr:first-of-type{ border-top:0; }
+.tr-n{ padding:4px 0 8px; }
+
+/* rope map */
+.mmap{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px 5px; }
+.mb{ display:flex; flex-direction:column; align-items:center; gap:3px; }
+.mb-c{ width:100%; height:56px; background:var(--page); border:1px solid var(--paper-edge); display:flex; flex-direction:column-reverse; }
+.mb-c i{ display:block; flex:none; }
+.mb > span{ font:400 10.5px/1 var(--mono); color:var(--ink-3); }
+.mb.ff > span{ color:var(--ink); font-weight:600; }
+.mb.ff .mb-c{ border-color:var(--ink); }
+i.w{ background:var(--blue); } i.c{ background:var(--ink); } i.t{ background:#c3ae7c; } i.e{ background:var(--page); box-shadow:inset 0 0 0 1px var(--paper-edge); }
+.mleg{ display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:12px; font:400 12.5px/1.3 var(--sans); color:var(--ink-2); }
+.mleg i{ display:inline-block; width:11px; height:11px; margin-right:6px; vertical-align:-1px; }
+.mt{ display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:0; font-size:13.5px; line-height:1.35; }
+.mt-h{ font:600 14px/1.3 var(--sans); padding:12px 0 6px; border-top:1.5px solid var(--ink); }
+.mt-h i{ display:inline-block; width:11px; height:11px; margin-right:8px; vertical-align:-1px; }
+.mt > .mt-h:first-child, .mt > .mt-h:first-child + .mt-v{ border-top:0; }
+.mt-n{ padding:6px 0 6px 19px; border-top:1px solid var(--rule); color:var(--ink-2); }
+.mt-n small{ display:block; font-size:12px; color:var(--ink-3); margin-top:1px; }
+.mt-v{ text-align:right; padding:6px 0 6px 16px; border-top:1px solid var(--rule); }
+.mt-v.mt-hv{ font-weight:600; padding-top:12px; border-top:1.5px solid var(--ink); }
+
+/* one word, worked */
+.wk{ display:grid; grid-template-columns:170px minmax(0,1fr); column-gap:14px; }
+.wk-k, .wk-v{ padding:9px 0 8px; border-top:1px solid var(--rule); }
+.wk > .wk-k:first-child, .wk > .wk-k:first-child + .wk-v{ border-top:0; }
+.wk-k{ padding-top:13px; color:var(--ink); }
+.wk-v{ display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; }
+.wk-v .data{ font-size:13px; }
+.wk-v .data.hl{ color:var(--blue); font-weight:600; }
+.wk-v .tt + .tt{ margin-left:-9px; }
+.tt{ font:500 13px/1 var(--mono); font-style:normal; padding:7px 0 6px; min-width:34px; text-align:center; background:var(--paper); color:var(--ink-2); }
+.tt.p{ background:#b9c8e3; color:var(--ink); } .tt.n{ background:#d6ccb1; color:var(--ink); }
+.wk-t{ font:600 12px var(--mono); color:var(--ink-3); }
+
+/* RAM map */
+.rb{ margin:0 0 16px; }
+.rb-n b{ font:600 13.5px var(--mono); }
+.rb-n small{ margin-left:8px; font:400 12px var(--sans); color:var(--ink-3); }
+.rb-t{ display:flex; gap:1px; height:20px; margin:5px 0 5px; }
+.rb-t i{ display:block; min-width:2px; }
+i.k{ background:var(--blue); } i.l{ background:#8ea6d0; } i.a{ background:var(--ink-2); } i.o{ background:#c3ae7c; } i.h{ background:var(--paper-2); }
+
+@media (max-width:560px){
+  .tr{ grid-template-columns:1fr; row-gap:3px; }
+  .tr-w{ padding-top:0; }
+  .tr-agc{ padding:0 10px 6px; }
+  .mmap{ grid-template-columns:repeat(9,minmax(0,1fr)); gap:7px 4px; }
+  .mb-c{ height:40px; }
+  .wk{ grid-template-columns:1fr; }
+  .wk-k{ padding:10px 0 0; }
+  .wk-v{ border-top:0; padding-top:5px; }
+  .wk > .wk-k:first-child{ padding-top:0; }
+  .mt{ font-size:13px; }
+  .scale{ grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.3fr); }
+  .sx b{ font-size:12.5px; } .sx small{ font-size:11px; }
+}
+.tr.nw{ grid-template-columns:minmax(0,1fr); }
+
+/* fig 1 step 3: one line on desktop, wraps on phones */
+@media (min-width:700px){
+  .chips.one{ flex-wrap:nowrap; gap:0 3px; }
+  .chips.one .chip{ min-width:0; flex:0 1 auto; }
+  .chips.one .chip b{ font-size:12.5px; padding:5px 4px 4px; min-width:18px; }
+}
+
+
+/* ELIZA vs Apollo stacked bars */
+.ev2{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px 14px; align-items:center; }
+.ev2-n{ font:600 14px/1.25 var(--sans); }
+.ev2-n small{ display:block; font:400 12px/1.3 var(--sans); color:var(--ink-3); }
+.ev2-b{ display:flex; height:32px; gap:1px; }
+.ev2-b i{ display:flex; align-items:center; padding-left:7px; font:600 12.5px/1 var(--mono); font-style:normal; color:#fff; white-space:nowrap; overflow:hidden; min-width:2px; }
+i.eg{ background:var(--blue); } i.gn{ background:#c3ae7c; color:var(--ink) !important; } i.wr{ background:var(--paper-2); color:var(--ink-2) !important; }
+.ev2-leg{ display:flex; flex-wrap:wrap; gap:6px 18px; margin:12px 0 0; font:400 12.5px/1.3 var(--sans); color:var(--ink-2); }
+.ev2-leg i{ display:inline-block; width:11px; height:11px; margin-right:6px; vertical-align:-1px; }
+.ev2-x{ margin-top:22px; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr); column-gap:14px; background:var(--paper); background-image:var(--grain); border:1px solid var(--paper-edge); border-radius:2px; padding:4px 12px 6px; }
+.ev2-x > div{ padding:8px 0 7px; border-top:1px solid var(--paper-edge); font:400 12.5px/1.4 var(--mono); overflow-wrap:anywhere; }
+.ev2-x > .lbl{ border-top:0; font:500 var(--lbl)/1.2 var(--cond); padding:8px 0 5px; }
+.ev2-x .p{ color:var(--ink-2); } .ev2-x .a{ color:var(--ink); font-weight:500; } .ev2-x .e{ color:var(--ink-2); font-family:var(--sans); font-size:13px; }
+@media (max-width:560px){
+  .ev2{ grid-template-columns:1fr; gap:4px; } .ev2-b{ margin-bottom:10px; }
+  .ev2-x{ grid-template-columns:1fr; } .ev2-x > .lbl{ display:none; }
+  .ev2-x .a, .ev2-x .e{ border-top:0; padding-top:2px; } .ev2-x .a::before{ content:"Apollo  "; } .ev2-x .e::before{ content:"ELIZA  "; }
+  .ev2-x .a::before, .ev2-x .e::before{ font:500 10.5px var(--cond); letter-spacing:.1em; color:var(--ink-3); }
+}
+
+/* round trip, compact */
+.rt{ display:flex; flex-direction:column; }
+.rt-g{ display:grid; grid-template-columns:88px minmax(0,1fr); column-gap:12px; align-items:baseline; padding:10px 0; }
+.rt-g b{ font:600 14.5px/1.3 var(--sans); }
+.rt-g .data{ display:block; margin-top:3px; }
+.rt-l{ display:grid; grid-template-columns:88px minmax(0,1fr); column-gap:12px; align-items:center; padding:2px 0; }
+.rt-l .lbl{ color:var(--blue); }
+.rt-l .note{ display:flex; align-items:center; gap:8px; }
+.rt-l .note::before{ content:""; height:26px; border-left:2px solid var(--blue); margin:0 6px; flex:none; }
+.rt-a{ border:1.5px solid var(--ink); border-radius:3px; padding:12px; background-color:var(--paper); background-image:var(--grain); margin:4px 0; }
+.rt-a > .lbl{ margin-bottom:10px; }
+.rt-s{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.rt-s span{ font:500 13px/1.25 var(--sans); background:#fff; border:1px solid var(--paper-edge); border-radius:2px; padding:6px 8px 5px; }
+.rt-s i{ font:400 13px/1 var(--mono); font-style:normal; color:var(--ink-3); }
+.rt-loop{ display:inline-flex !important; flex-wrap:wrap; gap:6px; align-items:center; background:transparent !important; border:1.5px dashed var(--blue) !important; border-radius:3px; padding:5px 6px !important; }
+.rt-loop small{ font:600 11px/1 var(--cond); letter-spacing:.08em; text-transform:uppercase; color:var(--blue); padding:0 2px; }
+@media (max-width:560px){ .rt-g, .rt-l{ grid-template-columns:70px minmax(0,1fr); column-gap:10px; } }
+
+/* rope + RAM bars */
+.mm + .mm{ margin-top:26px; }
+.mm-h{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px; }
+.mm-h b{ font:600 14.5px/1.3 var(--sans); }
+.mm-h .data{ color:var(--ink-2); }
+.mm-b{ display:flex; gap:1px; height:30px; }
+.mm-b i{ display:block; min-width:3px; }
+.mm-l{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:5px 18px; margin-top:9px; font:400 13px/1.3 var(--sans); color:var(--ink-2); }
+.mm-l span{ display:flex; align-items:baseline; gap:7px; }
+.mm-l i{ display:inline-block; width:11px; height:11px; flex:none; position:relative; top:1px; }
+.mm-l em{ font:500 12.5px/1 var(--mono); font-style:normal; color:var(--ink); margin-left:auto; }
+.mm-l span.big{ color:var(--ink); font-weight:600; }
+i.mm-mw{ background:var(--blue); } i.mm-mc{ background:var(--ink); } i.mm-mt{ background:#c3ae7c; } i.mm-me{ background:#fff; box-shadow:inset 0 0 0 1px var(--paper-edge); }
+i.mm-mk{ background:var(--blue); } i.mm-ml{ background:#8ea6d0; } i.mm-ma{ background:var(--ink-2); } i.mm-mo{ background:#c3ae7c; }
+
+/* counting */
+.ct + .ct{ margin-top:22px; }
+.ct > .lbl{ margin-bottom:8px; }
+.ct-g{ display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:3px; align-items:end; }
+.ct-c{ display:flex; flex-direction:column; align-items:center; gap:4px; }
+.ct-bar{ width:100%; background:var(--ink-2); }
+.ct-n{ font:500 12px/1 var(--mono); color:var(--ink); min-height:12px; }
+.ct-w{ width:100%; text-align:center; font:500 10.5px/1 var(--mono); padding:7px 0 6px; background:var(--paper); color:var(--ink-3); overflow:hidden; }
+.ct-c.ask .ct-w{ background:var(--blue); color:#fff; }
+.ct-c.ask .ct-n{ color:var(--blue); }
+@media (max-width:560px){ .ct-w{ font-size:8.5px; letter-spacing:-.03em; } }
+
+html,body{background:transparent} body{margin:0} .post{padding:0 !important} .post .fig{margin:0 !important} .post details{margin:0 !important} .col{max-width:none !important;width:auto !important}
+</style></head><body><div id="svgdefs"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<filter id="stamp-ink" x="-6%" y="-12%" width="112%" height="124%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="ed"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="ed" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feGaussianBlur in="d" stdDeviation=".28" result="soft"></feGaussianBlur>
+<feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="11" result="mot"></feTurbulence>
+<feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="2" result="spk"></feTurbulence>
+<feColorMatrix in="mot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.4 0 0 0 1.78" result="m1"></feColorMatrix>
+<feColorMatrix in="spk" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -2.2 0 0 2.42" result="m2"></feColorMatrix>
+<feComposite in="m1" in2="m2" operator="arithmetic" k1="1" result="mask"></feComposite>
+<feComposite in="soft" in2="mask" operator="in"></feComposite>
+</filter>
+<filter id="type-ink" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="9" result="ed"></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="ed" scale=".7" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap>
+<feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="2" seed="5" result="mot"></feTurbulence>
+<feColorMatrix in="mot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.0 0 0 0 1.5" result="mask"></feColorMatrix>
+<feComposite in="d" in2="mask" operator="in"></feComposite>
+</filter>
+</defs></svg></div><main class="col post">
+<section class="agcfig" data-id="card" hidden><details><summary>Model card <small>Apollo-81K-Instruct</small></summary>
+
+<div class="card mc"><div class="mc-h"><span class="lbl ink">Model card</span><span class="mc-t">Apollo-81K-Instruct</span><span class="stamp">Not for flight</span></div><div class="mc-k lbl">Model</div><div class="mc-v">Decoder-only transformer. 4 layers, width 48, 2 query heads, one shared key/value head. Partial RoPE, SwiGLU, RMSNorm. Nine-level weights, 256-token BPE, 64-token context. 81,415 params.</div><div class="mc-k lbl">Intended use</div><div class="mc-v">A ship's-computer persona for simple space chat! Not for facts, advice, or coding. No context shared between messages (and messages are max 40 chars).</div><div class="mc-k lbl">Training data</div><div class="mc-v">~35,000 exchanges on ~150 topics, written by modern LLMs.</div><div class="mc-k lbl">Training</div><div class="mc-v">Float pretraining (12K steps), then quantization-aware training to nine levels (15K steps), w/ loss on replies only.</div><div class="mc-k lbl">Evaluation</div><div class="mc-v">144 held-out prompts (graded by an LLM judge). 49.3% understood (142 of 288 replies). Vs. ELIZA: 33.3% vs 8.3% (more below). <div class="ev"><div class="ev-n">Off-domain requests</div><div class="ev-t" data-tip="Off-domain requests: 87% understood, 38 graded replies"><i style="width: 87%;"></i></div><div class="ev-v data">87%</div><div class="ev-n">Follow-ups</div><div class="ev-t" data-tip="Follow-ups: 67% understood, 36 graded replies"><i style="width: 67%;"></i></div><div class="ev-v data">67%</div><div class="ev-n">Junk input</div><div class="ev-t" data-tip="Junk input: 67% understood, 36 graded replies"><i style="width: 67%;"></i></div><div class="ev-v data">67%</div><div class="ev-n">Playful</div><div class="ev-t" data-tip="Playful: 63% understood, 38 graded replies"><i style="width: 63%;"></i></div><div class="ev-v data">63%</div><div class="ev-n">Self / meta</div><div class="ev-t" data-tip="Self / meta: 60% understood, 30 graded replies"><i style="width: 60%;"></i></div><div class="ev-v data">60%</div><div class="ev-n">Greetings</div><div class="ev-t" data-tip="Greetings: 50% understood, 26 graded replies"><i style="width: 50%;"></i></div><div class="ev-v data">50%</div><div class="ev-n">Space questions</div><div class="ev-t" data-tip="Space questions: 11% understood, 36 graded replies"><i style="width: 11%;"></i></div><div class="ev-v data">11%</div><div class="ev-n">Math and counting</div><div class="ev-t" data-tip="Math and counting: 4% understood, 48 graded replies"><i style="width: 4%;"></i></div><div class="ev-v data">4%</div></div></div><div class="mc-k lbl">Inference hardware</div><div class="mc-v">Apollo Guidance Computer (Block II) at ~14 sec per token.</div><div class="mc-k lbl">Limitations</div><div class="mc-v">Many! See "Where It Falls Apart" below.</div><div class="mc-k lbl">Environmental impact</div><div class="mc-v">One AGC: 55 W.</div></div>
+</details></section>
+<section class="agcfig" data-id="fig1" hidden><figure class="fig " id="fig1"><div class="fig-body"><div class="step"><div class="lbl ink"><b class="sn">1</b>Input prompt becomes 12 tokens</div>
+<div class="chips "><span class="chip" data-tip="token id 1"><b><span class="sp">start</span></b><i>1</i></span><span class="chip" data-tip="token id 63"><b>USER</b><i>63</i></span><span class="chip" data-tip="token id 21"><b>:</b><i>21</i></span><span class="chip" data-tip="token id 187"><b><span class="sp">·</span>ARE</b><i>187</i></span><span class="chip" data-tip="token id 121"><b><span class="sp">·</span>WE</b><i>121</i></span><span class="chip" data-tip="token id 210"><b><span class="sp">·</span>THERE</b><i>210</i></span><span class="chip" data-tip="token id 74"><b><span class="sp">·</span>Y</b><i>74</i></span><span class="chip" data-tip="token id 104"><b>ET</b><i>104</i></span><span class="chip" data-tip="token id 22"><b>?</b><i>22</i></span><span class="chip" data-tip="token id 2"><b><span class="sp">↵</span></b><i>2</i></span><span class="chip" data-tip="token id 64"><b>AGC</b><i>64</i></span><span class="chip" data-tip="token id 21"><b>:</b><i>21</i></span></div>
+<div class="note" style="margin-top: 10px;">“·” is a leading space. “↵” is new line. And the numbers are token IDs (out of 256).</div></div>
+<div class="step"><div class="lbl ink"><b class="sn">2</b>There are three candidates from the 256 tokens</div>
+<div class="ctx"><div class="chips sm"><span class="chip"><b>AGC</b></span><span class="chip"><b>:</b></span><span class="chip"><b><span class="sp">·</span>NO</b></span><span class="chip"><b>T</b></span><span class="chip"><b><span class="sp">·</span>Y</b></span><span class="chip"><b>ET</b></span><span class="chip"><b>.</b></span></div><span class="q">?</span></div>
+<div class="hbars nt wide"><div class="name data"><span class="sp">·</span>WE<small>ARE GETTING CLOSER!</small></div><div class="track" style="background: linear-gradient(var(--grid),var(--grid)) 42.86% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 85.71% 0/1px 100% no-repeat;" data-tip="&quot; WE&quot;: p = 0.488"><div class="bar" style="width: 69.77%;"></div><span class="val" style="left: 69.77%;">0.49</span></div><div class="name data hlname"><span class="sp">·</span>THE<small>MOON IS STILL AHEAD.</small></div><div class="track row-hl" style="background: linear-gradient(var(--grid),var(--grid)) 42.86% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 85.71% 0/1px 100% no-repeat;" data-tip="&quot; THE&quot;: p = 0.264"><div class="bar" style="width: 37.65%;"></div><span class="val" style="left: 37.65%;">0.26<span class="samp">Picked</span></span></div><div class="name data"><span class="sp">·</span>PLEASE<small>SIT TIGHT, FRIEND!</small></div><div class="track" style="background: linear-gradient(var(--grid),var(--grid)) 42.86% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 85.71% 0/1px 100% no-repeat;" data-tip="&quot; PLEASE&quot;: p = 0.248"><div class="bar" style="width: 35.44%;"></div><span class="val" style="left: 35.44%;">0.25</span></div><div class="axis"><span style="left: 0%;">0</span><span style="left: 42.86%;">0.3</span><span style="left: 85.71%;">0.6</span></div></div></div>
+<div class="step"><div class="lbl ink"><b class="sn">3</b>A new token is picked 17 times, until it completes a line</div>
+<div class="chips p one"><span class="chip" data-tip="chosen with probability 1.000"><b><span class="sp">·</span>NO</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>T</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b><span class="sp">·</span>Y</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>ET</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>.</b><i>1</i></span><span class="chip hl" data-tip="chosen with probability 0.264"><b><span class="sp">·</span>THE</b><i>0.26</i></span><span class="chip" data-tip="chosen with probability 1.000"><b><span class="sp">·</span>MOON</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b><span class="sp">·</span>IS</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b><span class="sp">·</span>ST</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>I</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>LL</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b><span class="sp">·</span>A</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>H</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>E</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>AD</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b>.</b><i>1</i></span><span class="chip" data-tip="chosen with probability 1.000"><b><span class="sp">↵</span></b><i>1</i></span></div>
+<div class="note" style="margin-top: 10px;">Under each token is the probability it had of being picked and Blue marks the choice in this example.</div></div></div>
+</figure></section>
+<section class="agcfig" data-id="fig2" hidden><figure class="fig " id="fig2"><div class="fig-body"><div class="vs"><div class="vs-c"><div class="lbl ink">ELIZA, 1966 · person-written rules</div>
+<div class="listing"><pre><span class="cm">if the input looks like</span>
+<span class="lb">(0 YOU 0 ME)</span>
+<span class="cm">reply with</span>
+<span class="lb">(WHAT MAKES YOU THINK I 3 YOU)</span>
+
+<span class="ar">IT SEEMS THAT YOU HATE ME</span>
+<span class="op">WHAT MAKES YOU THINK I HATE YOU</span></pre></div>
+<div class="note">To handle a new kind of sentence, you add a new rule.</div></div>
+<div class="vs-c"><div class="lbl ink">Apollo-81K · 48 of its 81,408 weights</div>
+<div class="wgrid"><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l4 n" data-tip="weight −4 (of nine levels, −4 to +4)">−4</i><i class="l4 n" data-tip="weight −4 (of nine levels, −4 to +4)">−4</i><i class="l1" data-tip="weight +1 (of nine levels, −4 to +4)">+1</i><i class="l2" data-tip="weight +2 (of nine levels, −4 to +4)">+2</i><i class="l1" data-tip="weight +1 (of nine levels, −4 to +4)">+1</i><i class="l4 n" data-tip="weight −4 (of nine levels, −4 to +4)">−4</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l1" data-tip="weight +1 (of nine levels, −4 to +4)">+1</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l1" data-tip="weight +1 (of nine levels, −4 to +4)">+1</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l1" data-tip="weight +1 (of nine levels, −4 to +4)">+1</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l4" data-tip="weight +4 (of nine levels, −4 to +4)">+4</i><i class="l3" data-tip="weight +3 (of nine levels, −4 to +4)">+3</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i><i class="l3 n" data-tip="weight −3 (of nine levels, −4 to +4)">−3</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l1" data-tip="weight +1 (of nine levels, −4 to +4)">+1</i><i class="l3 n" data-tip="weight −3 (of nine levels, −4 to +4)">−3</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l1" data-tip="weight +1 (of nine levels, −4 to +4)">+1</i><i class="l2" data-tip="weight +2 (of nine levels, −4 to +4)">+2</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l4 n" data-tip="weight −4 (of nine levels, −4 to +4)">−4</i><i class="l2" data-tip="weight +2 (of nine levels, −4 to +4)">+2</i><i class="l2 n" data-tip="weight −2 (of nine levels, −4 to +4)">−2</i><i class="l0" data-tip="weight 0 (of nine levels, −4 to +4)">0</i><i class="l1 n" data-tip="weight −1 (of nine levels, −4 to +4)">−1</i></div>
+<div class="wpack data"><span class="lbl">The AGC stores these as 16 words</span>01130 00567 00331 00031 01515 00022 01416 01113 00001 00027 00223 01514 01412 00465 00770 00123</div>
+<div class="note">The first 48 weights from the first layer's query matrix.</div></div></div></div>
+</figure></section>
+<section class="agcfig" data-id="eliza" hidden><figure class="fig" id="eliza"><div class="fig-body">
+<div class="lbl" style="margin: 0px 0px 12px;">144 held-out prompts each · graded</div>
+<div class="ev2">
+<div class="ev2-n">Apollo-81K-Instruct<small>2026 · (81,415 parameters)</small></div>
+<div class="ev2-b"><i class="eg" style="flex: 96 1 0%;" data-tip="engages: 96 of 288">33.3%</i><i class="gn" style="flex: 24 1 0%;" data-tip="generic: 24 of 288"></i><i class="wr" style="flex: 168 1 0%;" data-tip="wrong: 168 of 288">58%</i></div>
+<div class="ev2-n">ELIZA<small>1966 · (hand-written rules)</small></div>
+<div class="ev2-b"><i class="eg" style="flex: 24 1 0%;" data-tip="engages: 24 of 288"></i><i class="gn" style="flex: 234 1 0%;" data-tip="generic: 234 of 288">81%</i><i class="wr" style="flex: 30 1 0%;" data-tip="wrong: 30 of 288"></i></div>
+</div>
+<div class="ev2-leg"><span><i class="eg"></i>Engages w/ this message</span><span><i class="gn"></i>Generic reply</span><span><i class="wr"></i>Wrong</span></div>
+<div class="ev2-x">
+<div class="lbl">You type</div><div class="lbl">Apollo-81K</div><div class="lbl">ELIZA</div>
+<div class="p">who are you</div><div class="a">I AM A SMALL COMPUTER FLYING TO THE MOON.</div><div class="e">What comes to your mind when you ask that?</div>
+<div class="p">how many bytes is your brain</div><div class="a">MY SIZE IS ABOUT EIGHTY THOUSAND NUMBERS.</div><div class="e">Are such questions much on your mind?</div>
+<div class="p">my pasta is too salty help</div><div class="a">SORRY, I ONLY KNOW SPACESHIP THINGS. TRY: HOW DO ASTRONAUTS SLEEP?</div><div class="e">Is it important to you that your pasta is too salty help?</div>
+</div></div>
+</figure></section>
+<section class="agcfig" data-id="tx1" hidden><div class="tx"><div class="tx-h lbl">You type</div><div class="tx-h lbl">It prints</div><div class="tx-h lbl r">of 20</div><div class="tx-p">hey whats ur name</div><div class="tx-r">MY NAME IS APOLLO-81K-INSTRUCT.<div class="tx-n">(all 20 begin "MY NAME IS")</div></div><div class="tx-k">8/20</div><div class="tx-p">who made u</div><div class="tx-r">I WAS MADE BY A PROGRAMMER WHO LOVES SPACE.<div class="tx-n">(all 20 begin "I WAS MADE BY")</div></div><div class="tx-k">15/20</div><div class="tx-p">r we there yet</div><div class="tx-r">NOT YET. THE MOON IS STILL AHEAD.<div class="tx-n">(all 20 begin "NOT YET.")</div></div><div class="tx-k">7/20</div><div class="tx-p">are you a real AI?</div><div class="tx-r">A SMALL AI MAKES MY REPLIES.<div class="tx-n">(all 20 begin "A SMALL AI")</div></div><div class="tx-k">14/20</div><div class="tx-p">are u alive</div><div class="tx-r">I AM NOT ALIVE, I'M A PROGRAM.<div class="tx-n">(14 of 20 say it isn't alive)</div></div><div class="tx-k">7/20</div><div class="tx-p">is the moon made of cheese</div><div class="tx-r">THE MOON IS MADE OF ROCK, WITH DUST ON TOP.<div class="tx-n">(all 20 say rock)</div></div><div class="tx-k">16/20</div><div class="tx-p">what color is the earth</div><div class="tx-r">EARTH LOOKS LIKE A BLUE MARBLE.<div class="tx-n">(all 20 say blue)</div></div><div class="tx-k">16/20</div><div class="tx-p">where do astronauts sleep</div><div class="tx-r">ASTRONAUTS SLEEP ANY WAY UP, SNUG AND SAFE.<div class="tx-n">(all 20 answer it)</div></div><div class="tx-k">14/20</div><div class="tx-p">thanks computer</div><div class="tx-r">YOU'RE WELCOME, MOON FRIEND.<div class="tx-n">(all 20 say "YOU'RE WELCOME")</div></div><div class="tx-k">13/20</div></div></section>
+<section class="agcfig" data-id="tx2" hidden><div class="tx"><div class="tx-h lbl">You type</div><div class="tx-h lbl">It prints</div><div class="tx-h lbl r">of 20</div><div class="tx-p">why cant we hear in space</div><div class="tx-r">SPACE IS BIG, DARK, AND VERY QUIET.<div class="tx-n">(right place, wrong reason)</div></div><div class="tx-k">20/20</div><div class="tx-p">is it scary in space</div><div class="tx-r">SPACE IS BLACK WITHOUT AIR TO SCATTER SUNLIGHT.<div class="tx-n">(answers why space is black)</div></div><div class="tx-k">14/20</div><div class="tx-p">can you see the stars</div><div class="tx-r">I CANNOT SEE YOU, ONLY YOUR WORDS.<div class="tx-n">(hears "can you see")</div></div><div class="tx-k">15/20</div><div class="tx-p">is mars far</div><div class="tx-r">NOT YET. WE ARE GETTING CLOSER!<div class="tx-n">(hears "far")</div></div><div class="tx-k">11/20</div></div></section>
+<section class="agcfig" data-id="trip" hidden><figure class="fig" id="trip"><div class="fig-body"><div class="rt">
+<div class="rt-g"><div class="lbl ink">Ground</div><div><b>A keyboard</b><span class="data">are we there yet?</span></div></div>
+<div class="rt-l"><div class="lbl">Uplink</div><div class="note">one character every 20 ms</div></div>
+<div class="rt-a"><div class="lbl ink">On the AGC</div>
+<div class="rt-s"><span>Keep last 40 characters</span><i>→</i><span>Tokenize: 12 tokens</span><i>→</i>
+<span class="rt-loop"><small>Per token</small><span>4 layers</span><i>→</i><span>Sample</span><i>→</i><span>Spell it out</span></span></div></div>
+<div class="rt-l"><div class="lbl">Downlink</div><div class="note">two characters per telemetry word</div></div>
+<div class="rt-g"><div class="lbl ink">Ground</div><div><b>Printer</b><span class="data">NOT YET. WE ARE GETTING CLOSER!</span></div></div>
+</div></div>
+</figure></section>
+<section class="agcfig" data-id="mem" hidden><figure class="fig" id="mem"><div class="fig-body">
+<div class="mm"><div class="mm-h"><b>Rope (fixed memory)</b><span class="data">36,864 words</span></div>
+<div class="mm-b"><i class="mm-mw" style="flex: 27136 1 0%;" data-tip="weights: 27,136 words"></i><i class="mm-mc" style="flex: 3700 1 0%;" data-tip="code: 3,700 words"></i><i class="mm-mt" style="flex: 3532 1 0%;" data-tip="tables: 3,532 words"></i><i class="mm-me" style="flex: 2496 1 0%;" data-tip="empty: 2,496 words"></i></div>
+<div class="mm-l"><span class="big"><i class="mm-mw"></i>Weights<em>27,136</em></span><span><i class="mm-mc"></i>Code<em>3,700</em></span><span><i class="mm-mt"></i>Tables<em>3,532</em></span><span><i class="mm-me"></i>Empty<em>2,496</em></span></div></div>
+<div class="mm"><div class="mm-h"><b>RAM (erasable memory)</b><span class="data">2,048 words</span></div>
+<div class="mm-b"><i class="mm-mk" style="flex: 864 1 0%;" data-tip="key/value cache: 864 words"></i><i class="mm-ml" style="flex: 432 1 0%;" data-tip="lookup table: 432 words"></i><i class="mm-ma" style="flex: 192 1 0%;" data-tip="activations: 192 words"></i><i class="mm-mo" style="flex: 504 1 0%;" data-tip="registers, buffers, scratch: 504 words"></i><i class="mm-me" style="flex: 56 1 0%;" data-tip="free: 56 words"></i></div>
+<div class="mm-l"><span class="big"><i class="mm-mk"></i>Key/value cache<em>864</em></span><span><i class="mm-ml"></i>Lookup table<em>432</em></span><span><i class="mm-ma"></i>Activations<em>192</em></span><span><i class="mm-mo"></i>Everything else<em>504</em></span><span><i class="mm-me"></i>Free<em>56</em></span></div></div>
+</div>
+</figure></section>
+<section class="agcfig" data-id="fig10" hidden><figure class="fig " id="fig10"><div class="fig-body"><div class="lbl" style="margin: 0px 0px 12px;">Time on a log scale</div><div class="tq"><div class="tq-n">Run: one token on the AGC<small>measured</small></div><div class="tq-t" style="background: linear-gradient(var(--grid),var(--grid)) 0.00% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 16.93% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 33.85% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 46.99% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 61.11% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 71.39% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 90.42% 0/1px 100% no-repeat;" data-tip="Run: one token on the AGC: ≈ 14 s"><i class="dot k" style="left: 10.91%;"></i><span class="tq-v r k" style="left: 10.91%;">≈ 14 s</span></div><div class="tq-n">Train: my laptop, 2026<small>measured</small></div><div class="tq-t" style="background: linear-gradient(var(--grid),var(--grid)) 0.00% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 16.93% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 33.85% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 46.99% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 61.11% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 71.39% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 90.42% 0/1px 100% no-repeat;" data-tip="Train: my laptop, 2026: 21 min"><i class="dot k" style="left: 29.51%;"></i><span class="tq-v r k" style="left: 29.51%;">21 min</span></div><div class="tq-n">Train: CDC 7600, 1969<small>(estimate)</small></div><div class="tq-t" style="background: linear-gradient(var(--grid),var(--grid)) 0.00% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 16.93% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 33.85% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 46.99% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 61.11% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 71.39% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 90.42% 0/1px 100% no-repeat;" data-tip="Train: CDC 7600, 1969: ≈ 2.5 months"><i class="dot hl" style="left: 65%;"></i><span class="tq-v l hl" style="left: 65%;">≈ 2.5 months</span></div><div class="tq-n">Train: the AGC itself<small>(estimate)</small></div><div class="tq-t" style="background: linear-gradient(var(--grid),var(--grid)) 0.00% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 16.93% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 33.85% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 46.99% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 61.11% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 71.39% 0/1px 100% no-repeat,linear-gradient(var(--grid),var(--grid)) 90.42% 0/1px 100% no-repeat;" data-tip="Train: the AGC itself: ≈ 190 years"><i class="dot hl" style="left: 93.02%;"></i><span class="tq-v l hl" style="left: 93.02%;">≈ 190 years</span></div><div class="tq-ax"><span style="left: 0%;">1 s</span><span style="left: 16.93%;">1 min</span><span style="left: 33.85%;">1 hour</span><span style="left: 46.99%;">1 day</span><span style="left: 61.11%;">1 month</span><span style="left: 71.39%;">1 year</span><span style="left: 90.42%;">100 yr</span></div></div></div>
+</figure></section>
+<section class="agcfig" data-id="tx3" hidden><div class="tx"><div class="tx-h lbl">You type</div><div class="tx-h lbl">It prints</div><div class="tx-h lbl r">of 20</div><div class="tx-p">what is gravity</div><div class="tx-r">THE MOON GOES AROUND THE EARTH.</div><div class="tx-k">19/20</div><div class="tx-p">helo computr</div><div class="tx-r">GOODBYE! COME BACK SOON.<div class="tx-n">(15 of 20 say goodbye)</div></div><div class="tx-k">6/20</div><div class="tx-p">im hungry</div><div class="tx-r">HA! I'M GLAD THAT MADE YOU SMILE.</div><div class="tx-k">10/20</div><div class="tx-p">what color is mars</div><div class="tx-r">SORRY, I DON'T KNOW. TRY: HOW DO ASTRONAUTS EAT?<div class="tx-n">(19 of 20 are refusals)</div></div><div class="tx-k">9/20</div><div class="tx-p">how cold is the moon</div><div class="tx-r">THE MOON IS OUR NEAREST SPACE NEIGHBOR.</div><div class="tx-k">10/20</div><div class="tx-p">i miss my mom</div><div class="tx-r">HMM, THAT LOOKS LIKE RANDOM KEYS. TRY: ARE WE THERE YET?</div><div class="tx-k">18/20</div></div></section>
+<section class="agcfig" data-id="count" hidden><figure class="fig" id="count"><div class="fig-body">
+<div class="ct"><div class="lbl ink">“kount to five” · the highest number each of 20 replies reached</div>
+<div class="ct-g">
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">ONE</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">TWO</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">THREE</div></div>
+<div class="ct-c"><span class="ct-n">1</span><div class="ct-bar" style="height: 5px;"></div><div class="ct-w">FOUR</div></div>
+<div class="ct-c ask"><span class="ct-n">0</span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">FIVE</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">SIX</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">SEVEN</div></div>
+<div class="ct-c"><span class="ct-n">4</span><div class="ct-bar" style="height: 20px;"></div><div class="ct-w">EIGHT</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">NINE</div></div>
+<div class="ct-c"><span class="ct-n">15</span><div class="ct-bar" style="height: 75px;"></div><div class="ct-w">TEN</div></div>
+</div></div>
+<div class="ct"><div class="lbl ink">“kount to three”</div>
+<div class="ct-g">
+<div class="ct-c"><span class="ct-n">6</span><div class="ct-bar" style="height: 30px;"></div><div class="ct-w">ONE</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">TWO</div></div>
+<div class="ct-c ask"><span class="ct-n">11</span><div class="ct-bar" style="height: 55px;"></div><div class="ct-w">THREE</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">FOUR</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">FIVE</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">SIX</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">SEVEN</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">EIGHT</div></div>
+<div class="ct-c"><span class="ct-n"></span><div class="ct-bar" style="height: 0px;"></div><div class="ct-w">NINE</div></div>
+<div class="ct-c"><span class="ct-n">2</span><div class="ct-bar" style="height: 10px;"></div><div class="ct-w">TEN</div></div>
+</div></div>
+</div>
+</figure></section>
+<section class="agcfig" data-id="tx4" hidden><div class="tx"><div class="tx-h lbl">You type</div><div class="tx-h lbl">It prints</div><div class="tx-h lbl r">of 20</div><div class="tx-p">hey whats ur name</div><div class="tx-r">MY NAME IS APOLLO-81K, A TINY LANGUAGE MODELIED AIRY.</div><div class="tx-k">1/20</div><div class="tx-p">im so tired</div><div class="tx-r">HMM, I DID A BALLASANING FIRST.</div><div class="tx-k">1/20</div><div class="tx-p">i miss my mom</div><div class="tx-r">HMM, I DID BOOP BOREAD, WHOOOOOOS ABOUT THE MOON.</div><div class="tx-k">1/20</div></div></section>
+</main><script>
+(function () {
+  var only = new URLSearchParams(location.search).get("only");
+  document.querySelectorAll(".agcfig").forEach(function (s) { if (!only || s.dataset.id === only) s.hidden = false; });
+  // every text size below the body size gets +0.5px (measured first, then set)
+  var body = innerWidth <= 560 ? 16 : 16.5;
+  var els = [].slice.call(document.querySelectorAll("main *")).map(function (e) { return [e, parseFloat(getComputedStyle(e).fontSize)]; })
+    .filter(function (x) { return x[1] && x[1] < body - 0.01; });
+  els.forEach(function (x) { x[0].style.fontSize = (x[1] + 0.5) + "px"; });
+  // tooltips: mouse only
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    var tip = document.createElement("div"); tip.className = "tip"; document.body.appendChild(tip);
+    document.addEventListener("pointermove", function (e) { var el = e.target.closest && e.target.closest("[data-tip]");
+      if (!el) { tip.classList.remove("on"); return; } tip.textContent = el.getAttribute("data-tip"); tip.classList.add("on");
+      var r = tip.getBoundingClientRect(), L = e.clientX + 12, T = e.clientY - r.height - 10; if (L + r.width > innerWidth - 6) L = innerWidth - r.width - 6; if (T < 4) T = e.clientY + 18;
+      tip.style.left = L + "px"; tip.style.top = T + "px"; });
+  }
+})();
+</script></body></html>
