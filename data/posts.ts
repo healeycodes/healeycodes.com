@@ -1,5 +1,6 @@
 // Starred posts (not in any specific order)
 export const postStars = [
+  "evolving-a-coding-font-for-astigmatism",
   "fingerprinting-chess-players-by-their-move-timings",
   "the-math-behind-counter-strike-surfing",
   "introducing-the-worlds-strongest-sokoban-solver",

@@ -1,0 +1,26 @@
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&display=swap");
+:root{
+  
+  --page:#ffffff; --ink:#22201c; --ink-2:#5b564c; --ink-3:#8f8978; --rule:#d9d3c3;
+  
+  --paper:#f4eedc; --paper-2:#e9e0c8; --paper-edge:#cfc5a8; --greenbar:#dde7d3; --stamp:#b3372a;
+  
+  --el:#74b38d; --el-hot:#a3d1b3; --el-off:#232b26; --el-window:#151a17;
+  
+  --amber:#e6a83a; --amber-off:#6e5c3c; --lampwhite:#f3efe0; --lampwhite-off:#8b887e;
+  
+  --agc-case:#9c8e60;   
+  --agc-case-2:#7f734c; --dsky-grey:#8b8e8f; --dsky-grey-2:#6c7072; --key:#27292b; --key-legend:#ecebe4;
+  --bench:#d8d2c4; --cable:#2b2b2a;
+  
+  --mocr-console:#98a596; --mocr-panel:#7c897e; --crt:#0f1b2c; --crt-ink:#dce8f6;
+  --ind-yellow:#e2b53a; --ind-blue:#3d6fb4; --ind-off:#4a4f4c;
+  
+  --blue:#1f4e9c; --blue-2:#c9d6ec; --red:var(--stamp);
+  
+  --copper:#b0602c; --copper-2:#6e3a22; --core:#3b3a38; --core-2:#6f6d68;
+  --bar:#b9b2a0; --bar-2:#8f8978; --grid:#ece7da;
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --cond:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}

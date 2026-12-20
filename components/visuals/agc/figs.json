@@ -1,0 +1,62 @@
+{
+ "card": {
+  "h": 42,
+  "m": 42
+ },
+ "fig1": {
+  "h": 487,
+  "m": 691
+ },
+ "fig2": {
+  "h": 247,
+  "m": 461
+ },
+ "eliza": {
+  "h": 407,
+  "m": 595
+ },
+ "tx1": {
+  "h": 563,
+  "m": 815
+ },
+ "tx2": {
+  "h": 291,
+  "m": 377
+ },
+ "trip": {
+  "h": 292,
+  "m": 382
+ },
+ "mem": {
+  "h": 213,
+  "m": 258
+ },
+ "fig10": {
+  "h": 226,
+  "m": 268
+ },
+ "tx3": {
+  "h": 344,
+  "m": 491
+ },
+ "count": {
+  "h": 285,
+  "m": 295
+ },
+ "tx4": {
+  "h": 189,
+  "m": 253
+ },
+ "hero": {
+  "h": 625,
+  "m": 727
+ },
+ "img-nasa_agc_dsky_view_1600": {
+  "img": "/posts/running-an-llm-on-the-apollo-guidance-computer/nasa_agc_dsky_view_1600.webp",
+  "alt": "The Apollo Guidance Computer and its display and keyboard"
+ },
+ "img-nasm_weaving_core_ropes_13006h": {
+  "img": "/posts/running-an-llm-on-the-apollo-guidance-computer/nasm_weaving_core_ropes_13006h.webp",
+  "alt": "A worker threading wire through a core rope memory module"
+ }
+}
