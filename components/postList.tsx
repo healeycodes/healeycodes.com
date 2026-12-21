@@ -8,6 +8,7 @@ const PostStar = <>
   <style jsx>{`
   .star-container {
     font-size: 32px;
+    line-height: 0;
     color: var(--text);
     position: relative;
     top: 11px;
@@ -36,7 +37,7 @@ export type PostListEntry = {
   quote?: boolean,
 }
 
-export default function PostList({ entries, showYears = false }: { entries: PostListEntry[], showYears?: boolean }) {
+export default function PostList({ entries, showYears = false, dateFormat }: { entries: PostListEntry[], showYears?: boolean, dateFormat?: string }) {
   const years: Record<number, PostListEntry[]> = {};
   entries.forEach(entry => {
     const entryDate = new Date(entry.date);
@@ -57,7 +58,7 @@ export default function PostList({ entries, showYears = false }: { entries: Post
           ret.push(<h2 key={year}>{year}</h2>)
         }
         years[year].forEach(entry => {
-          ret.push(<PostListItem key={entry.href} {...entry} />)
+          ret.push(<PostListItem key={entry.href} {...entry} dateFormat={dateFormat} />)
         })
       })
     return <div>{ret}</div>
@@ -65,7 +66,7 @@ export default function PostList({ entries, showYears = false }: { entries: Post
 
   return (
     <div>
-      {entries.map(entry => <PostListItem key={entry.href} {...entry} starred={false} />)}
+      {entries.map(entry => <PostListItem key={entry.href} {...entry} starred={false} dateFormat={dateFormat} />)}
     </div>
   );
 }
@@ -82,7 +83,7 @@ const ExternalIcon = <>
   `}</style>
 </>
 
-function PostListItem({ href, title, description, date, starred = false, external = false, quote = false }: PostListEntry) {
+function PostListItem({ href, title, description, date, starred = false, external = false, quote = false, dateFormat }: PostListEntry & { dateFormat?: string }) {
   return <div>
     <div className="post">
       {external ? (
@@ -103,7 +104,7 @@ function PostListItem({ href, title, description, date, starred = false, externa
         <p className="post-desc">{description}</p>
       )}
       <p className="post-date">
-        <Date_ dateString={date} />
+        <Date_ dateString={date} formatString={dateFormat} />
       </p>
     </div>
     <style jsx>{`

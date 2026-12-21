@@ -35,9 +35,9 @@ export default function Articles({ posts }: { posts: PostMeta[] }) {
         }
         .star {
           font-size: 28px;
-          vertical-align: text-top;
-          /* not sure of support, so the above is an okay default! */
-          vertical-align: -webkit-baseline-middle;
+          line-height: 0;
+          position: relative;
+          top: 9px;
         }
       `}</style>
     </Layout>

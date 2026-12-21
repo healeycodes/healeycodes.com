@@ -131,7 +131,7 @@ export default function Post({
       <header>
         <h1 className="post-title">{title}</h1>
         <p className="post-date">
-          <Date dateString={date} />
+          <Date dateString={date} formatString="do MMM yyyy" />
         </p>
       </header>
       <main className="post-text">
@@ -204,14 +204,14 @@ export default function Post({
       <style jsx>{`
         header {
           padding-top: 16px;
-          padding-bottom: 16px;
+          padding-bottom: 0px;
         }
         .post-title {
           margin-bottom: 0px;
           padding-bottom: 0px;
         }
         .post-text {
-          padding-top: 16px;
+          padding-top: 0px;
         }
         .post-date {
           margin-top: 0px;

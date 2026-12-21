@@ -46,11 +46,10 @@ export default function Home({ postCount, description, words }: { postCount: num
         <div className="intro">
           <h1>Intro</h1>
           <p>
-            Hello and welcome to my website. I've
+            Welcome to my website. I've
             written {numberWithCommas(words)} words
             across <Link href="/articles">{postCount} articles</Link> on
-            this <a href={siteConfig.REPO_URL}>open source</a> website. These
-            articles have reached the front page of Hacker
+            this <a href={siteConfig.REPO_URL}>open source</a> website. They've reached the front page of Hacker
             News <a href="https://hn.algolia.com/?dateRange=all&page=0&prefix=false&query=healeycodes.com%20-queuedle&sort=byPopularity&type=story">25 times</a>.
           </p>
           <p>
@@ -58,6 +57,12 @@ export default function Home({ postCount, description, words }: { postCount: num
           </p>
           <p>
             I really enjoy researching and coming up with interesting questions and answers. I used to strongly identify as a "software engineer" but I'm trying to detach from that label so that I'm not limited by it.
+          </p>
+          <p>
+            I trained <Link href="/running-an-llm-on-the-apollo-guidance-computer">an LLM that runs on the Apollo Guidance Computer</Link>. Apollo-81K-Instruct is a real GPT w/ 81,415 parameters, and I compared it against ELIZA (best chatbot of the 1960s).
+          </p>
+          <p>
+            I have mild astigmatism and sometimes work without my glasses so I modeled the blur I see and <Link href="/evolving-a-coding-font-for-astigmatism">evolved a coding font</Link> against it. It's called <code className="astigmo">Astigmo</code>.
           </p>
           <p>My <Link href="/introducing-the-worlds-strongest-sokoban-solver">state-of-the-art Sokoban solver</Link> has been independently verified as the strongest Sokoban solver in the world, leading both the Open Test Suite and Large Test Suite.</p>
           <p>
@@ -71,7 +76,7 @@ export default function Home({ postCount, description, words }: { postCount: num
           </p>
           <h2>Before Agents</h2>
           <p>
-            Before the AI/LLM/agent evolution, my ability (like everyone's) was far more constrained! So these projects are a little smaller in scope. They are a mixture of exploration and trying to build a deep understanding of software, systems, and algorithms.
+            Before the AI/LLM/agent evolution, my ability (like everyone's) was far more constrained! So these projects are more zoomed into specific programming concepts so I could build a deep understanding of systems + algorithms.
           </p>
           <p>
             I wrote about how SIMD can make some programs <Link href="/counting-words-at-simd-speed">orders of magnitude quicker</Link>, and <Link href="/what-makes-llm-tokenization-slow">what makes LLM tokenization slow</Link>.
@@ -137,7 +142,19 @@ export default function Home({ postCount, description, words }: { postCount: num
       <footer>
         <Newsletter />
       </footer>
+      <style jsx global>{`
+        @font-face {
+          font-family: Astigmo;
+          src: url(/astigmo-figs/fonts/astigmo-regular.woff2) format("woff2");
+          font-weight: 400;
+          font-style: normal;
+          font-display: swap;
+        }
+      `}</style>
       <style jsx>{`
+        .astigmo {
+          font-family: Astigmo, monospace;
+        }
         .intro {
           padding-bottom: 20px;
         }

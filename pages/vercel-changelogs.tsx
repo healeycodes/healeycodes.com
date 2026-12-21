@@ -9,7 +9,7 @@ export default function VercelChangelogs() {
       <h1>{title}</h1>
       <main>
         <p className="changelogs-intro">
-          Most of my work at Vercel is infrastructure-related and so a lot of it is <i>not</i> public facing. But some is! And I wanted to keep a note of all the changelogs I've been an author on.
+          Most of my work at Vercel is infrastructure-related and <b>so a lot of it is not public facing</b>. But some is! And I wanted to keep a note of all the changelogs I've been an author on.
         </p>
         <PostList
           entries={changelogs.entries.map((changelog) => ({
@@ -21,6 +21,7 @@ export default function VercelChangelogs() {
             quote: true,
           }))}
           showYears={true}
+          dateFormat="do MMM yyyy"
         />
       </main>
       <style jsx>{`

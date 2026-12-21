@@ -79,7 +79,7 @@ export default function Layout({
         :root {
           --text: #1d1d27;
           --input-background: #fff;
-          --link: #1772ea;
+          --link: #1366d4;
           --link-hover: #496495;
           --light-text: #73738b;
           --border: #b6b6c2;
@@ -94,7 +94,8 @@ export default function Layout({
           padding: 0;
           margin: 0;
           font-family: var(--font-sans), sans-serif;
-          font-size: 16px;
+          font-size: 17px;
+          line-height: 1.65;
           letter-spacing: -0.01em;
         }
 
@@ -105,15 +106,16 @@ export default function Layout({
         h5,
         h6 {
           letter-spacing: -0.24px;
+          line-height: 1.25;
           font-weight: 400;
           padding-top: 16px;
-          padding-bottom: 16px;
+          padding-bottom: 0px;
         }
 
         p {
           margin-top: 20px;
           margin-bottom: 20px;
-          line-height: 25px;
+          line-height: 1.65;
           color: var(--text);
         }
 
@@ -128,7 +130,7 @@ export default function Layout({
 
         details.inline-code > summary {
           list-style: none;
-          line-height: 25px;
+          line-height: 1.65;
           color: var(--text);
         }
 
@@ -156,6 +158,7 @@ export default function Layout({
         }
 
         code {
+          font-size: 0.88em;
           background-color: ${codeTheme.plain.backgroundColor};
           padding: 3px;
           border-radius: 0.4em;
@@ -174,11 +177,11 @@ export default function Layout({
 
         div[class*="language-"],
         div[class*="language-"] {
-          line-height: 25px;
-          padding-top: 8px;
+          line-height: 1.5;
+          padding-top: 12px;
           padding-left: 8px;
           padding-right: 8px;
-          padding-bottom: 16px;
+          padding-bottom: 12px;
           overflow: overlay;
         }
 
@@ -205,7 +208,7 @@ export default function Layout({
         li {
           padding-top: 3px;
           padding-bottom: 3px;
-          line-height: 25px;
+          line-height: 1.65;
         }
 
         blockquote {
