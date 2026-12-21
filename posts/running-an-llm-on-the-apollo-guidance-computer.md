@@ -62,9 +62,9 @@ The AGC has two kinds of memory. The rope is fixed memory, made of copper wire w
 
 <div className="agc" id="mem" caption="The number of 15-bit words on the AGC."></div>
 
-- **Weights (27,136 words):** all 81,408 weights (three to a word). The other 7 parameters are scales.
-- **Code (3,700 words):** the forward pass is a 577-word script of calls into a 307-word matrix routine.
-- **Tables (3,532 words):** tokenizer merge rules, token spellings, and related pointers and constants.
+- **Weights (27,136 words):** all 81,408 weights (three to a word). The other 7 are scales.
+- **Code (3,700 words):** a 577-word forward pass calling a 307-word matrix routine.
+- **Tables (3,532 words):** BPE merge rules, token spellings, plus pointers and constants.
 - **RAM:** contains the key/value cache, which Apollo-81K uses to let new tokens look back at earlier tokens (this takes 864 of the 2,048 words).
 
 These weights are made to fit by squashing them down to one of nine values (-4 to +4). This is called quantization and is commonly used when getting large modern models to work on consumer devices (with a loss in accuracy). Three of these values are packed into every 15-bit word (which is 27,136 words, about 3/4 of the rope). As 32-bit floats, the same weights would need 5x the rope that the AGC contains!
