@@ -8,6 +8,12 @@
       "description": "Vercel now blocks npm packages listed in the OpenSSF Malicious Packages dataset, with new reports reaching builds within minutes on all plans."
     },
     {
+      "title": "GitHub SHA-256 repositories are now supported on Vercel",
+      "link": "https://vercel.com/changelog/github-sha-256-repositories-are-now-supported-on-vercel",
+      "date": "2026-12-10",
+      "description": "Deploy GitHub repositories that use SHA-256 on Vercel with no additional configuration. Support is available on all plans."
+    },
+    {
       "title": "Blocking malicious npm packages before and during installation",
       "link": "https://vercel.com/changelog/blocking-malicious-npm-packages-before-and-during-installation",
       "date": "2026-11-02",
