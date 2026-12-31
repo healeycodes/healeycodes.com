@@ -106,6 +106,9 @@ export const VISUALS: Record<string, Family> = {
   agc: {
     Component: dynamic(() => import("./agc/components").then((m) => m.AgcVisual)),
   },
+  lichess: {
+    Component: dynamic(() => import("./lichess/components").then((m) => m.LichessVisual)),
+  },
 };
 
 export function renderVisual(props: Record<string, unknown>): React.ReactElement | null {
